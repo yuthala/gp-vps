@@ -38,10 +38,10 @@ widgetRef.current = new CDEKWidget({
   defaultLocation: 'Москва',
   goods: [
     {
-      width: 20,
-      height: 15,
+      width: 9,
+      height: 10,
       length: 10,
-      weight: 1.5,
+      weight: 0.32,
     },
   ],
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

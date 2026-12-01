@@ -52,7 +52,7 @@ export default function ErrorPage({
 
           <div className="mt-10 rounded-3xl bg-[#F2F9ED] p-6 text-sm text-[#334155]">
             <p className="font-semibold">Подробности ошибки:</p>
-            <p className="mt-2 break-words font-mono text-xs bg-white/50 p-3 rounded-lg border border-[#064929]/5">
+            <p className="mt-2 wrap-break-word font-mono text-xs bg-white/50 p-3 rounded-lg border border-[#064929]/5">
               {error?.message || 'Неизвестная ошибка'}
             </p>
           </div>
