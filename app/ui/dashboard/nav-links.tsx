@@ -6,6 +6,7 @@ import {
   //DocumentDuplicateIcon,
   ArchiveBoxIcon,
   RectangleStackIcon,
+  BookOpenIcon,
 } from '@heroicons/react/24/outline';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -25,6 +26,7 @@ const links = [
   {name: 'Добавить товар', href: '/dashboard/add-product', icon: ArchiveBoxIcon},
   {name: 'Карточки товаров', href:'/dashboard/product-cards', icon: RectangleStackIcon },
   {name: 'Заказы', href:'/dashboard/orders', icon: RectangleStackIcon },
+  {name: 'Справочник культур', href:'/dashboard/crop-guides', icon: BookOpenIcon },
   
 ];
 
@@ -39,7 +41,7 @@ export default function NavLinks() {
             key={link.name}
             href={link.href}
             className={clsx(
-              'flex h-[48px] grow items-center justify-center gap-2 rounded-md bg-gray-50 p-3 text-sm font-medium hover:bg-sky-100 hover:text-green-600 md:flex-none md:justify-start md:p-2 md:px-3',
+              'flex h-12 grow items-center justify-center gap-2 rounded-md bg-gray-50 p-3 text-sm font-medium hover:bg-sky-100 hover:text-green-600 md:flex-none md:justify-start md:p-2 md:px-3',
               {
                 'bg-sky-100 text-green-600': pathname === link.href,
               },
