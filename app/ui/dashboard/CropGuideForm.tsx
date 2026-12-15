@@ -9,6 +9,7 @@ import {
 import type { CropGuide } from '@/app/lib/dbActions/crop_guidesDBactions';
 import { cropGuideJsonToText } from '@/app/lib/cropGuideFormat';
 import CropGuideSaveResultModal from '@/app/ui/dashboard/CropGuideSaveResultModal';
+import CropGuideSectionsEditor from '@/app/ui/dashboard/CropGuideSectionsEditor';
 
 const initialState: CreateCropGuideFormState = {};
 
@@ -72,20 +73,10 @@ export default function CropGuideForm({ guide }: { guide?: CropGuide }) {
           />
         </label>
 
-        <label className="block text-sm font-medium">
+        <div className="block text-sm font-medium">
           Разделы
-          <textarea
-            name="sections"
-            defaultValue={cropGuideJsonToText(guide?.sections ?? [])}
-            required
-            rows={10}
-            placeholder="Вставьте текст разделов"
-            className={inputClassName}
-          />
-          <span className="mt-1 block text-xs font-normal text-gray-500">
-            Вставьте обычный текст — форматировать его как JSON не нужно.
-          </span>
-        </label>
+          <CropGuideSectionsEditor value={guide?.sections ?? []} />
+        </div>
 
         <label className="block text-sm font-medium">
           Галерея

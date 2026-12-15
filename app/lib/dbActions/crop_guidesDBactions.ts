@@ -14,6 +14,12 @@ export type CropGuideJsonValue =
   | CropGuideJsonValue[]
   | { [key: string]: CropGuideJsonValue };
 
+export interface CropGuideSection {
+  [key: string]: CropGuideJsonValue;
+  title: string;
+  description: string;
+}
+
 export interface CropGuide {
   id: number;
   slug: string;
@@ -48,6 +54,13 @@ export type CropGuideFormResult =
   | { input: CreateCropGuideInput }
   | { error: string };
 
+function isCropGuideSection(value: unknown): value is CropGuideSection {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
+
+  const section = value as Record<string, unknown>;
+  return typeof section.title === 'string' && typeof section.description === 'string';
+}
+
 function parseCropGuideForm(formData: FormData): CropGuideFormResult {
   const slug = String(formData.get('slug') ?? '').trim();
   const name = String(formData.get('name') ?? '').trim();
@@ -71,9 +84,27 @@ function parseCropGuideForm(formData: FormData): CropGuideFormResult {
     return { error: 'Мета-описание должно содержать не более 300 символов.' };
   }
 
-  const sectionsText = String(formData.get('sections') ?? '').trim();
-  if (!sectionsText) {
-    return { error: 'Добавьте текст разделов.' };
+  let parsedSections: unknown;
+  try {
+    parsedSections = JSON.parse(String(formData.get('sections') ?? ''));
+  } catch {
+    return { error: 'Не удалось прочитать список разделов.' };
+  }
+
+  if (!Array.isArray(parsedSections)) {
+    return { error: 'Разделы должны содержать заголовок и описание.' };
+  }
+
+  const sections: CropGuideSection[] = [];
+  for (const section of parsedSections) {
+    if (!isCropGuideSection(section)) {
+      return { error: 'Разделы должны содержать заголовок и описание.' };
+    }
+
+    sections.push({
+      title: section.title.trim(),
+      description: section.description.trim(),
+    });
   }
 
   const input: CreateCropGuideInput = {
@@ -81,7 +112,7 @@ function parseCropGuideForm(formData: FormData): CropGuideFormResult {
     name,
     hero_image_url: heroImageUrl,
     hero_image_alt: heroImageAlt || null,
-    sections: sectionsText,
+    sections,
     gallery: String(formData.get('gallery') ?? '')
       .split(/\r?\n/)
       .map((imageUrl) => imageUrl.trim())
