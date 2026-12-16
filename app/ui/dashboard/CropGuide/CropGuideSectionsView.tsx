@@ -1,5 +1,5 @@
 import { cropGuideJsonToText } from '@/app/lib/cropGuideFormat';
-import CropGuideSectionsCloseButton from '@/app/ui/dashboard/CropGuideSectionsCloseButton';
+import CropGuideSectionsCloseButton from '@/app/ui/dashboard/CropGuide/CropGuideSectionsCloseButton';
 import type { CropGuide } from '@/app/lib/dbActions/crop_guidesDBactions';
 
 export default function CropGuideSectionsView({ guide }: { guide: CropGuide }) {

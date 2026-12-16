@@ -1,5 +1,5 @@
 import { XMarkIcon } from '@heroicons/react/24/outline';
-import CropGuideForm from '@/app/ui/dashboard/CropGuideForm';
+import CropGuideForm from '@/app/ui/dashboard/CropGuide/CropGuideForm';
 import type { CropGuide } from '@/app/lib/dbActions/crop_guidesDBactions';
 
 export default function CropGuideEditModal({ guide }: { guide: CropGuide }) {

@@ -4,7 +4,7 @@ import { PlusIcon, ArrowsPointingOutIcon, PencilIcon } from '@heroicons/react/24
 import { lusitana } from '@/app/ui/fonts';
 import { getCropGuides } from '@/app/lib/dbActions/crop_guidesDBactions';
 import { cropGuideJsonToText } from '@/app/lib/cropGuideFormat';
-import CropGuideDeleteButton from '@/app/ui/dashboard/CropGuideDeleteButton';
+import CropGuideDeleteButton from '@/app/ui/dashboard/CropGuide/CropGuideDeleteButton';
 
 export default async function CropGuidesPage({
   searchParams,
@@ -50,8 +50,11 @@ export default async function CropGuidesPage({
                   <th className="px-4 py-5 font-medium sm:pl-6">Культура</th>
                   <th className="px-3 py-5 font-medium">Slug</th>
                   <th className="px-3 py-5 font-medium">Hero image</th>
+                  <th className="px-3 py-5 font-medium">Hero image alt</th>
                   <th className="px-3 py-5 font-medium">Описание</th>
                   <th className="px-3 py-5 font-medium">Разделы</th>
+                  <th className="px-3 py-5 font-medium">Created at</th>
+                  <th className="px-3 py-5 font-medium">Updated at</th>
                   <th className="px-3 py-5 font-medium">Действия</th>
                 </tr>
               </thead>
@@ -71,6 +74,9 @@ export default async function CropGuidesPage({
                           className="h-16 w-24 rounded-md object-cover"
                         />
                       </td>
+                      <td className="max-w-xs px-3 py-3 wrap-break-words">
+                        {guide.hero_image_alt || '—'}
+                      </td>
                       <td className="max-w-xs px-3 py-3">{guide.meta_description || '—'}</td>
                       <td className="max-w-sm px-3 py-3">
                         <div className="line-clamp-3 whitespace-pre-wrap wrap-break-words text-gray-700">
@@ -84,6 +90,12 @@ export default async function CropGuidesPage({
                           Развернуть
                           <ArrowsPointingOutIcon className="h-5 w-5" />
                         </Link>
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-3 text-gray-600">
+                        {guide.created_at?.toLocaleString('ru-RU') || '—'}
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-3 text-gray-600">
+                        {guide.updated_at?.toLocaleString('ru-RU') || '—'}
                       </td>
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-2">
@@ -101,7 +113,7 @@ export default async function CropGuidesPage({
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={6} className="p-8 text-center text-sm text-gray-500">
+                    <td colSpan={9} className="p-8 text-center text-sm text-gray-500">
                       {query ? 'Культуры не найдены' : 'Справочник культур пуст'}
                     </td>
                   </tr>

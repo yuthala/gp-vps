@@ -1,4 +1,4 @@
-import CropGuideForm from '@/app/ui/dashboard/CropGuideForm';
+import CropGuideForm from '@/app/ui/dashboard/CropGuide/CropGuideForm';
 
 export default function CreateCropGuidePage() {
   return (

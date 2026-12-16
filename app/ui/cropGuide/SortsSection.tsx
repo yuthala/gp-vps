@@ -27,7 +27,7 @@ export default async function SortsSection({ slug }: { slug: string }) {
             className="flex flex-col overflow-hidden rounded-lg border border-foreground/30 bg-(--light-main)/50"
           >
             <Link href={`/catalog/${item.id}`} className="flex h-full flex-col">
-              <div className="relative aspect-[2/1] w-full">
+              <div className="relative aspect-2/1 w-full">
                 <Image
                   src={item.imageSrc}
                   width={360}

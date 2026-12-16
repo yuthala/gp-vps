@@ -1,5 +1,5 @@
 import CustomerModal from '@/app/ui/dashboard/CustomerModal';
-import CropGuideForm from '@/app/ui/dashboard/CropGuideForm';
+import CropGuideForm from '@/app/ui/dashboard/CropGuide/CropGuideForm';
 
 export default function CreateCropGuideModalPage() {
   return (

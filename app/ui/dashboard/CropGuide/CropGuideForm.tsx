@@ -8,8 +8,8 @@ import {
 } from '@/app/lib/dbActions/crop_guidesDBactions';
 import type { CropGuide } from '@/app/lib/dbActions/crop_guidesDBactions';
 import { cropGuideJsonToText } from '@/app/lib/cropGuideFormat';
-import CropGuideSaveResultModal from '@/app/ui/dashboard/CropGuideSaveResultModal';
-import CropGuideSectionsEditor from '@/app/ui/dashboard/CropGuideSectionsEditor';
+import CropGuideSaveResultModal from '@/app/ui/dashboard/CropGuide/CropGuideSaveResultModal';
+import CropGuideSectionsEditor from '@/app/ui/dashboard/CropGuide/CropGuideSectionsEditor';
 
 const initialState: CreateCropGuideFormState = {};
 

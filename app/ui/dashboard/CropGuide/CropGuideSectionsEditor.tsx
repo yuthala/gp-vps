@@ -79,6 +79,7 @@ const fieldClassName =
 export default function CropGuideSectionsEditor({ value }: { value: unknown }) {
   const [sections, setSections] = useState<CropGuideSection[]>(() => initialSectionList(value));
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [editingSectionIndex, setEditingSectionIndex] = useState<number | null>(null);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [result, setResult] = useState<SectionResult | null>(null);
@@ -93,22 +94,61 @@ export default function CropGuideSectionsEditor({ value }: { value: unknown }) {
   function saveSection() {
     const cleanTitle = title.trim();
     const cleanDescription = description.trim();
-    if (!cleanTitle || !cleanDescription) {
+    if (!cleanDescription) {
       setResult({
         success: false,
-        message: 'Заполните заголовок и описание раздела.',
+        message: 'Заполните описание раздела.',
       });
       return;
     }
 
-    setSections((current) => [
-      ...current,
-      { title: cleanTitle, description: cleanDescription },
-    ]);
+    const section = { title: cleanTitle, description: cleanDescription };
+    if (editingSectionIndex === null) {
+      setSections((current) => [...current, section]);
+    } else {
+      setSections((current) =>
+        current.map((item, index) => (index === editingSectionIndex ? section : item))
+      );
+    }
+
     setTitle('');
     setDescription('');
     setIsAddModalOpen(false);
-    setResult({ success: true, message: 'Раздел добавлен в форму.' });
+    setResult({
+      success: true,
+      message: editingSectionIndex === null
+        ? 'Раздел добавлен в форму.'
+        : 'Раздел изменен в форме.',
+    });
+    setEditingSectionIndex(null);
+  }
+
+  function openAddModal() {
+    setResult(null);
+    setTitle('');
+    setDescription('');
+    setEditingSectionIndex(null);
+    setIsAddModalOpen(true);
+  }
+
+  function openEditModal(index: number, section: CropGuideSection) {
+    setResult(null);
+    setTitle(section.title);
+    setDescription(section.description);
+    setEditingSectionIndex(index);
+    setIsAddModalOpen(true);
+  }
+
+  function closeSectionModal() {
+    setIsAddModalOpen(false);
+    setEditingSectionIndex(null);
+    setTitle('');
+    setDescription('');
+  }
+
+  function deleteSection(index: number) {
+    setSections((current) => current.filter((_, currentIndex) => currentIndex !== index));
+    setResult({ success: true, message: 'Раздел удален из формы.' });
   }
 
   return (
@@ -125,6 +165,22 @@ export default function CropGuideSectionsEditor({ value }: { value: unknown }) {
               <p className="mt-1 line-clamp-3 whitespace-pre-wrap text-sm text-gray-700">
                 {section.description}
               </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => openEditModal(index, section)}
+                  className="rounded-md border border-green-700 px-3 py-2 text-sm font-medium text-green-800 hover:bg-green-50"
+                >
+                  Редактировать раздел
+                </button>
+                <button
+                  type="button"
+                  onClick={() => deleteSection(index)}
+                  className="rounded-md border border-red-300 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50"
+                >
+                  Удалить раздел
+                </button>
+              </div>
             </article>
           ))
         )}
@@ -132,10 +188,7 @@ export default function CropGuideSectionsEditor({ value }: { value: unknown }) {
 
       <button
         type="button"
-        onClick={() => {
-          setResult(null);
-          setIsAddModalOpen(true);
-        }}
+        onClick={openAddModal}
         className="mt-3 rounded-md border border-green-700 px-4 py-2 text-sm font-medium text-green-800 hover:bg-green-50"
       >
         Добавить раздел
@@ -145,12 +198,12 @@ export default function CropGuideSectionsEditor({ value }: { value: unknown }) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-labelledby="add-crop-guide-section-title"
+          aria-labelledby="crop-guide-section-modal-title"
           className="fixed inset-0 z-60 flex items-center justify-center bg-black/50 p-4"
         >
           <section className="w-full max-w-lg rounded-xl bg-white p-6 shadow-2xl">
-            <h2 id="add-crop-guide-section-title" className="mb-5 text-xl font-semibold">
-              Добавить раздел
+            <h2 id="crop-guide-section-modal-title" className="mb-5 text-xl font-semibold">
+              {editingSectionIndex === null ? 'Добавить раздел' : 'Редактировать раздел'}
             </h2>
             <label className="mb-4 block text-sm font-medium">
               Заголовок
@@ -173,7 +226,7 @@ export default function CropGuideSectionsEditor({ value }: { value: unknown }) {
             <div className="mt-6 flex justify-end gap-3">
               <button
                 type="button"
-                onClick={() => setIsAddModalOpen(false)}
+                onClick={closeSectionModal}
                 className="rounded-md border px-4 py-2 text-sm hover:bg-gray-100"
               >
                 Отмена

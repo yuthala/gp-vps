@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import CropGuideForm from '@/app/ui/dashboard/CropGuideForm';
+import CropGuideForm from '@/app/ui/dashboard/CropGuide/CropGuideForm';
 import { getCropGuideById } from '@/app/lib/dbActions/crop_guidesDBactions';
 
 export default async function EditCropGuidePage({

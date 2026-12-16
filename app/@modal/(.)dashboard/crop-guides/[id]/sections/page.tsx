@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import CropGuideSectionsView from '@/app/ui/dashboard/CropGuideSectionsView';
+import CropGuideSectionsView from '@/app/ui/dashboard/CropGuide/CropGuideSectionsView';
 import { getCropGuideById } from '@/app/lib/dbActions/crop_guidesDBactions';
 
 export default async function CropGuideSectionsModalPage({
