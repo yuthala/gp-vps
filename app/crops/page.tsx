@@ -8,7 +8,6 @@ import { getDataForCropPage } from "../lib/actions";
 export default async function CropsPage() {
 
 	const sections = (await getDataForCropPage()).sections;
-
 	return (
 		<div className="w-full flex justify-center">
 			<div className="w-full max-w-7xl min-w-xs flex flex-column justify-center">

@@ -5,9 +5,9 @@ import { CardInfo } from '@/app/lib/definitions';
 import cslx from 'clsx';
 
 const cards: CardInfo[] = [
-	{imageSrc: '/cropsSection/garlic.webp', imagePosition: 'left', heading: 'Чеснок', popularSorts: ['Любаша', 'Богатырь', 'Шадейка', 'Григорий Комаров'], generations: ['Зубок', 'Однозубок', 'Воздушные луковицы'], linkSort: '/crops', linkSortName: 'Смотреть все сорта', linkCrops: '/crops/sorts', linkCropsName: 'чеснок'},
-	{imageSrc: '/cropsSection/onion.webp', imagePosition: 'right', heading: 'Лук', popularSorts: ['Ред Барон', 'Кармен', 'Стардаст', 'Ялтинский Красный', 'Геркулес'], generations: ['Семена (чернушка)', 'Севок'], linkSort: '/crops', linkSortName: 'Смотреть все сорта', linkCrops: '/crops/sorts', linkCropsName: 'лук'},
-		{imageSrc: '/cropsSection/shalot.webp', imagePosition: 'left', heading: 'Шалот', popularSorts: ['Квочка', 'Сорокозубка', 'Розовый'], generations: ['Семена (чернушка)', 'Севок мелкий', 'Севок средний', 'Маточные луковицы'], linkSort: '/crops', linkSortName: 'Смотреть все сорта', linkCrops: '/crops/sorts', linkCropsName: 'шалот'}
+	{imageSrc: '/cropsSection/garlic.webp', imagePosition: 'left', heading: 'Чеснок', popularSorts: ['Любаша', 'Богатырь', 'Шадейка', 'Григорий Комаров'], generations: ['Зубок', 'Однозубок', 'Воздушные луковицы'], linkSort: '/crops', linkSortName: 'Смотреть все сорта', linkCrops: 'garlic', linkCropsName: 'чеснок'},
+	{imageSrc: '/cropsSection/onion.webp', imagePosition: 'right', heading: 'Лук', popularSorts: ['Ред Барон', 'Кармен', 'Стардаст', 'Ялтинский Красный', 'Геркулес'], generations: ['Семена (чернушка)', 'Севок'], linkSort: '/crops', linkSortName: 'Смотреть все сорта', linkCrops: 'onion', linkCropsName: 'лук'},
+	{imageSrc: '/cropsSection/shalot.webp', imagePosition: 'left', heading: 'Шалот', popularSorts: ['Квочка', 'Сорокозубка', 'Розовый'], generations: ['Семена (чернушка)', 'Севок мелкий', 'Севок средний', 'Маточные луковицы'], linkSort: '/crops', linkSortName: 'Смотреть все сорта', linkCrops: 'shalot', linkCropsName: 'шалот'}
 ]
 
 export default function CropsCards() {
@@ -50,7 +50,7 @@ export default function CropsCards() {
 													</li>
 												))}
 											</ul>
-											<Link href={card.linkCrops ?? '/catalog'} className="text-(--secondary) text-lg font-bold">Смотреть {card.linkCropsName}  →</Link>
+											<Link href={`/crop-guides/${card.linkCrops}`} className="text-(--secondary) text-lg font-bold">Смотреть {card.linkCropsName}  →</Link>
 										</div>
 									</div>
 								</div>
