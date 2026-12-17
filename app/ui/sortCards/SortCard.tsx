@@ -30,7 +30,7 @@ export default function SortCard({ item }: { item: CropCard }) {
 					</div>
 					<div>
 						<span className="font-semibold">Описание головки: </span>
-						<span>{item.cropChars}</span>
+						<span>{item.cropDescr}</span>
 					</div>
 				</div>
 			</Link>
