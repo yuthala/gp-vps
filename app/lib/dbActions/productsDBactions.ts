@@ -494,6 +494,7 @@ export async function fetchProductsByPathNameTitle(pathNameEng: string): Promise
         measure_unit
       FROM products 
       WHERE path_name_eng = ${pathNameEng}
+        OR crop_name_eng = ${pathNameEng}
       -- ORDER BY on_stock_status DESC
           -- Кастомная сортировка: сначала available (1), затем expected (2), в конце not_available (3)
        ORDER BY 

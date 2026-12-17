@@ -15,7 +15,12 @@ export default async function CatalogCards({ params }: PageProps) {
 
 	return (
 		<div className="mx-auto grid w-full max-w-7xl grid-cols-1 justify-items-center gap-4 pt-12 pb-20 md:grid-cols-2 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4">
-				{products.map((product, index) => (
+			{products.length === 0 ? (
+				<p className="col-span-full text-center text-gray-600">
+					Товары не найдены.
+				</p>
+			) : (
+				products.map((product, index) => (
 				/* The loop index is safely accessible right here */
 				<div 
 					key={`${product.pathName}-${index}`} 
@@ -23,7 +28,8 @@ export default async function CatalogCards({ params }: PageProps) {
 				>
 					<ProductCardUI product={product} />
 				</div>
-			))}
+				))
+			)}
 			{/* <ProductCard pathName={id}/> */}
 		</div>
 	)
