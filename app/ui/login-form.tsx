@@ -31,7 +31,7 @@ export default function LoginForm({
   onForgotPassword,
 }: {
   onSubmit?: (e: React.FormEvent<HTMLFormElement>) => void;
-  onSignUp?: (e: React.FormEvent<HTMLFormElement>) => void;
+  onSignUp?: (e: React.FormEvent<HTMLFormElement>) => Promise<boolean>;
   onForgotPassword?: () => void;
 }) {
   const [isSignUp, setIsSignUp] = React.useState(false);
@@ -48,8 +48,21 @@ export default function LoginForm({
     password === confirmPassword &&
     consentAccepted;
 
+  const handleFormSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    if (!isSignUp) {
+      onSubmit?.(event);
+      return;
+    }
+
+    const shouldReturnToSignIn = await onSignUp?.(event);
+    if (shouldReturnToSignIn) {
+      setIsSignUp(false);
+      setConsentAccepted(false);
+    }
+  };
+
   return (
-    <form onSubmit={isSignUp ? onSignUp : onSubmit} className="space-y-3">
+    <form onSubmit={handleFormSubmit} className="space-y-3">
       <div className="flex-1 rounded-lg bg-gray-50 border border-gray-200 px-6 pb-4 pt-8">
         <h1 className="pb-3 text-2xl font-semibold text-foreground">
           {isSignUp ? 'Зарегистрироваться' : 'Введите ваш логин и пароль'}

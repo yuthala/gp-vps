@@ -58,12 +58,15 @@ export default function LoginPage() {
   }
 
   // 2. ОБРАБОТЧИК: Регистрация нового пользователя (Sign Up)
-  async function handleSignUp(e: FormEvent<HTMLFormElement>) {
+  async function handleSignUp(e: FormEvent<HTMLFormElement>): Promise<boolean> {
     e.preventDefault();
     setError(null);
     setInfo(null);
 
-    if (botTrap) return setError("Доступ заблокирован: подозрительная активность");
+    if (botTrap) {
+      setError("Доступ заблокирован: подозрительная активность");
+      return false;
+    }
 
     setLoading(true);
     const form = new FormData(e.currentTarget);
@@ -76,7 +79,7 @@ export default function LoginPage() {
     if (password !== confirmPassword) {
       setError('Passwords do not match');
       setLoading(false);
-      return;
+      return false;
     }
 
     try {
@@ -84,6 +87,7 @@ export default function LoginPage() {
 
       if (body?.verifyUrl) {
         setInfo('Verification link sent — check your email.');
+        return true;
       } else {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const res = await signIn('credentials', { redirect: false, email, password } as any);
@@ -91,9 +95,11 @@ export default function LoginPage() {
         if (res && (res as any).ok) router.push('/dashboard');
         else setError('Sign up succeeded but auto-login failed');
       }
+      return false;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
       setError(err.message);
+      return false;
     } finally {
       setLoading(false);
     }

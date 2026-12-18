@@ -11,6 +11,22 @@ interface UserData {
   phone: string;
 }
 
+function formatPhone(value: string) {
+  let digits = value.replace(/\D/g, '');
+  if (value.startsWith('+7') || (digits.length === 11 && /^[78]/.test(digits))) {
+    digits = digits.slice(1);
+  }
+  digits = digits.slice(0, 10);
+  if (!digits) return '';
+
+  let formatted = `+7 (${digits.slice(0, 3)}`;
+  if (digits.length >= 3) formatted += ')';
+  if (digits.length > 3) formatted += ` ${digits.slice(3, 6)}`;
+  if (digits.length > 6) formatted += ` ${digits.slice(6, 8)}`;
+  if (digits.length > 8) formatted += ` ${digits.slice(8, 10)}`;
+  return formatted;
+}
+
 export default function DashboardForm() {
   const router = useRouter();
   
@@ -24,6 +40,8 @@ export default function DashboardForm() {
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   // 1. Автоматическая загрузка профиля при переходе на /user-dashboard
@@ -39,7 +57,7 @@ export default function DashboardForm() {
             firstName: body.user.firstName || "",
             lastName: body.user.lastName || "",
             email: body.user.email || "",
-            phone: body.user.phone || "",
+            phone: formatPhone(body.user.phone || ""),
           });
         } else {
           router.push("/login"); // Если сессия не найдена, отправляем на логин
@@ -57,12 +75,17 @@ export default function DashboardForm() {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({
+      ...prev,
+      [name]: name === "phone" ? formatPhone(value) : value,
+    }));
   };
 
   // 2. Отправка измененных персональных данных на бэкенд
   const handleSaveChanges = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isEditing || isSaving) return;
+
     setIsSaving(true);
     setMessage(null);
 
@@ -91,11 +114,7 @@ export default function DashboardForm() {
 
   // 3. Запрос на удаление аккаунта
   const handleDeleteAccount = async () => {
-    const confirmed = window.confirm(
-      "Вы уверены, что хотите навсегда удалить свой аккаунт? Это действие полностью необратимо."
-    );
-    if (!confirmed) return;
-
+    setIsDeleting(true);
     setMessage(null);
 
     try {
@@ -108,11 +127,14 @@ export default function DashboardForm() {
         throw new Error(body?.error || "Не удалось удалить аккаунт.");
       }
 
-      alert("Ваш аккаунт был успешно удален.");
+      setIsDeleteConfirmOpen(false);
       router.push("/"); // Роутим на главную страницу после удаления
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       setMessage({ type: "error", text: error.message || "Ошибка при удалении аккаунта." });
+      setIsDeleteConfirmOpen(false);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -125,7 +147,7 @@ export default function DashboardForm() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Имя */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-semibold text-gray-600">Имя</label>
+          <label className="text-base font-semibold text-black">Имя</label>
           <input
             type="text"
             name="firstName"
@@ -133,15 +155,15 @@ export default function DashboardForm() {
             onChange={handleChange}
             disabled={!isEditing}
             className={clsx(
-              "border p-2.5 rounded-lg outline-none transition-colors w-full",
-              isEditing ? "focus:border-green-500 border-gray-300" : "bg-gray-50 border-gray-200 text-gray-500"
+              "border p-2.5 rounded-lg outline-none transition-colors w-full text-black",
+              isEditing ? "bg-green-50 focus:border-green-500 border-gray-300" : "bg-gray-50 border-gray-200"
             )}
           />
         </div>
 
         {/*... Фамилия */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-semibold text-gray-600">Фамилия</label>
+          <label className="text-base font-semibold text-black">Фамилия</label>
           <input
             type="text"
             name="lastName"
@@ -149,15 +171,15 @@ export default function DashboardForm() {
             onChange={handleChange}
             disabled={!isEditing}
             className={clsx(
-              "border p-2.5 rounded-lg outline-none transition-colors w-full",
-              isEditing ? "focus:border-green-500 border-gray-300" : "bg-gray-50 border-gray-200 text-gray-500"
+              "border p-2.5 rounded-lg outline-none transition-colors w-full text-black",
+              isEditing ? "bg-green-50 focus:border-green-500 border-gray-300" : "bg-gray-50 border-gray-200"
             )}
           />
         </div>
 
         {/* Номер телефона */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-semibold text-gray-600">Номер телефона</label>
+          <label className="text-base font-semibold text-black">Номер телефона</label>
           <input
             type="tel"
             name="phone"
@@ -165,25 +187,21 @@ export default function DashboardForm() {
             onChange={handleChange}
             disabled={!isEditing}
             className={clsx(
-              "border p-2.5 rounded-lg outline-none transition-colors w-full",
-              isEditing ? "focus:border-green-500 border-gray-300" : "bg-gray-50 border-gray-200 text-gray-500"
+              "border p-2.5 rounded-lg outline-none transition-colors w-full text-black",
+              isEditing ? "bg-green-50 focus:border-green-500 border-gray-300" : "bg-gray-50 border-gray-200"
             )}
           />
         </div>
 
         {/* Почта */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-semibold text-gray-600">Электронная почта</label>
+          <label className="text-base font-semibold text-black">Электронная почта</label>
           <input
             type="email"
             name="email"
             value={formData.email}
-            onChange={handleChange}
-            disabled={!isEditing}
-            className={clsx(
-              "border p-2.5 rounded-lg outline-none transition-colors w-full",
-              isEditing ? "focus:border-green-500 border-gray-300" : "bg-gray-50 border-gray-200 text-gray-500"
-            )}
+            readOnly
+            className="border p-2.5 rounded-lg outline-none transition-colors w-full text-gray-500 bg-gray-100 border-gray-300 cursor-not-allowed"
           />
         </div>
       </div>
@@ -199,7 +217,11 @@ export default function DashboardForm() {
           {!isEditing ? (
             <button
               type="button"
-              onClick={() => setIsEditing(true)}
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                setIsEditing(true);
+              }}
               className="px-4 py-2 bg-green-50 text-green-600 border border-green-200 rounded-lg font-bold hover:bg-green-100 transition-colors text-sm uppercase cursor-pointer"
             >
               Изменить данные
@@ -229,12 +251,53 @@ export default function DashboardForm() {
 
         <button
           type="button"
-          onClick={handleDeleteAccount}
+          onClick={() => {
+            setMessage(null);
+            setIsDeleteConfirmOpen(true);
+          }}
+          disabled={isDeleting}
           className="px-4 py-2 bg-red-50 text-red-600 border border-red-200 rounded-lg font-bold hover:bg-red-100 transition-colors text-sm uppercase cursor-pointer sm:ml-auto"
         >
           Удалить аккаунт
         </button>
       </div>
+
+      {isDeleteConfirmOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-account-title"
+          aria-describedby="delete-account-description"
+          className="fixed inset-0 z-70 flex items-center justify-center bg-black/50 p-4"
+        >
+          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl">
+            <h4 id="delete-account-title" className="align-left">
+              Удалить аккаунт?
+            </h4>
+            <p id="delete-account-description" className="mt-2 text-sm">
+              Вы уверены, что хотите навсегда удалить свой аккаунт? Это действие полностью необратимо.
+            </p>
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setIsDeleteConfirmOpen(false)}
+                disabled={isDeleting}
+                className="rounded-md border px-4 py-2 text-sm hover:bg-gray-100 disabled:opacity-50"
+              >
+                Отмена
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleDeleteAccount()}
+                disabled={isDeleting}
+                className="rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-500 disabled:opacity-50"
+              >
+                {isDeleting ? "Удаление..." : "Удалить аккаунт"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </form>
   );
 }
