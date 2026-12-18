@@ -135,7 +135,7 @@ export default function ContactForm() {
 
 							<div className="pt-4 sm:pt-8 text-foreground text-sm">
 								Нажимая на кнопку <span className="font-bold">&quot;Отправить&quot;</span>, вы соглашаетесь с 
-								<Link href="/pdf/policy.pdf" className="text-green-600 underline" target="_blank">&nbsp; Политикой обработки персональных данных</Link>.&nbsp; 
+								<Link href="/pdf/policy.pdf" className="text-green-600 underline" target="_blank">&nbsp;&nbsp; Политикой обработки персональных данных</Link>.&nbsp; 
 								<div className="flex pt-3">
 									<label className="inline-flex gap-1 pr-2 pt-1.25">
 										<input type="checkbox" defaultChecked={false} className="w-3.5 h-3.5 rounded border-gray-300 text-green-600 focus:ring-green-500" />

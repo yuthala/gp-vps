@@ -31,9 +31,12 @@ function generateToken() {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { phone, email, password } = body;
+    const { phone, email, password, consentAccepted } = body;
     if (typeof phone !== 'string' || typeof email !== 'string' || typeof password !== 'string' || !phone || !email || !password) {
       return NextResponse.json({ error: 'Missing fields' }, { status: 400 });
+    }
+    if (consentAccepted !== true) {
+      return NextResponse.json({ error: 'Personal data consent is required' }, { status: 400 });
     }
     if (!/^\+7\(\d{3}\)-\d{3} \d{2} \d{2}$/.test(phone)) {
       return NextResponse.json({ error: 'Invalid phone number' }, { status: 400 });
@@ -66,6 +69,18 @@ export async function POST(req: Request) {
     const { registration_ip, registration_device } = getRegistrationMeta(req);
     const hashed = await bcrypt.hash(password, 10);
     const token = generateToken();
+
+    await sql`CREATE EXTENSION IF NOT EXISTS "uuid-ossp"`;
+    await sql`
+      CREATE TABLE IF NOT EXISTS consent_logs (
+        id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+        customer_id UUID REFERENCES users(id) ON DELETE CASCADE,
+        consent_type VARCHAR(50) NOT NULL,
+        version_agreed VARCHAR(10) NOT NULL,
+        ip_address INET NOT NULL,
+        signed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+      )
+    `;
 
     await sql.begin(async (transaction) => {
       const [user] = await transaction`
@@ -113,6 +128,11 @@ export async function POST(req: Request) {
           0.00,
           'Standard'
         )
+      `;
+
+      await transaction`
+        INSERT INTO consent_logs (customer_id, consent_type, version_agreed, ip_address)
+        VALUES (${user.id}, 'personal_data_processing', '1.0.1', ${registration_ip})
       `;
     });
 

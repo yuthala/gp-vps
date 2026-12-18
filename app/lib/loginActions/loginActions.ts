@@ -21,7 +21,12 @@ export async function loginUser(email: string, password: string) {
 /**
  * Регистрация нового пользователя
  */
-export async function signUpUser(data: Record<string, string>) {
+export async function signUpUser(data: {
+  phone: string;
+  email: string;
+  password: string;
+  consentAccepted: boolean;
+}) {
   const resp = await fetch('/api/auth/signup', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

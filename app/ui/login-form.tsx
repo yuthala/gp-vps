@@ -7,6 +7,7 @@ import {
   //ExclamationCircleIcon,
 } from '@heroicons/react/24/outline';
 import { ArrowRightIcon } from '@heroicons/react/20/solid';
+import Link from 'next/link';
 import { Button } from './button-login';
 
 function formatPhone(value: string) {
@@ -35,6 +36,17 @@ export default function LoginForm({
 }) {
   const [isSignUp, setIsSignUp] = React.useState(false);
   const [phone, setPhone] = React.useState('');
+  const [email, setEmail] = React.useState('');
+  const [password, setPassword] = React.useState('');
+  const [confirmPassword, setConfirmPassword] = React.useState('');
+  const [consentAccepted, setConsentAccepted] = React.useState(false);
+  const canSignUp =
+    /^\+7\(\d{3}\)-\d{3} \d{2} \d{2}$/.test(phone) &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
+    password.length >= 6 &&
+    confirmPassword.length >= 6 &&
+    password === confirmPassword &&
+    consentAccepted;
 
   return (
     <form onSubmit={isSignUp ? onSignUp : onSubmit} className="space-y-3">
@@ -82,6 +94,8 @@ export default function LoginForm({
                 type="email"
                 name="email"
                 placeholder="Ваша электронная почта"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
                 required
               />
               <AtSymbolIcon className="pointer-events-none absolute left-3 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
@@ -101,6 +115,8 @@ export default function LoginForm({
                 type="password"
                 name="password"
                 placeholder="Ваш пароль"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
                 required
                 minLength={6}
               />
@@ -122,6 +138,8 @@ export default function LoginForm({
                   type="password"
                   name="confirmPassword"
                   placeholder="Повторите пароль"
+                  value={confirmPassword}
+                  onChange={(event) => setConfirmPassword(event.target.value)}
                   required
                   minLength={6}
                 />
@@ -130,6 +148,33 @@ export default function LoginForm({
             </div>
           )}
         </div>
+
+        {isSignUp && (
+          <label className="flex items-start gap-2 pt-4 text-sm text-gray-700">
+            <input
+              type="checkbox"
+              name="consentAccepted"
+              checked={consentAccepted}
+              onChange={(event) => setConsentAccepted(event.target.checked)}
+              className="mt-1 h-4 w-4 shrink-0 rounded border-gray-300 text-green-600 focus:ring-green-500"
+              required
+            />
+            <span>
+              <span>
+                Нажимая на кнопку <span className="font-bold">&quot;Зарегистрироваться&quot;</span>, подтверждаю свое
+              </span>
+              <Link
+                href="/pdf/agreement_pd.pdf"
+                className="text-green-600 underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                &nbsp;Согласие на обработку персональных данных
+              </Link>
+              .
+            </span>
+          </label>
+        )}
 
         {!isSignUp && (
           <div className="flex pt-4">
@@ -144,7 +189,11 @@ export default function LoginForm({
         )}
 
         <div className="pt-8">
-          <Button type="submit" className="w-full text-lg font-medium flex items-center justify-center gap-2">
+          <Button
+            type="submit"
+            disabled={isSignUp && !canSignUp}
+            className="w-full text-lg font-medium flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-50"
+          >
             <span className="text-lg font-semibold">{isSignUp ? 'Зарегистрироваться' : 'Войти'}</span>
             <ArrowRightIcon className="h-5 w-5 text-gray-50" />
           </Button>
@@ -152,7 +201,10 @@ export default function LoginForm({
         <div className="pt-5 text-center text-base">
           <button
             type="button"
-            onClick={() => setIsSignUp((s) => !s)}
+            onClick={() => {
+              setIsSignUp((current) => !current);
+              setConsentAccepted(false);
+            }}
             className="text-green-600 hover:underline font-semibold"
           >
             {isSignUp ? 'Назад на страницу входа' : 'Я - новый покупатель'}

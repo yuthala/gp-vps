@@ -949,7 +949,7 @@ export default function CheckoutForm() {
                 />
                 <div className="text-sm text-gray-700">
                   <span>Нажимая на кнопку <span className="font-bold">&quot;Далее&quot;</span>, подтверждаю свое</span>
-                  <Link href="/pdf/agreement_pd.pdf" className="text-green-600 underline" target="_blank">&nbsp;Согласие на обработку персональных данных</Link>.
+                  <Link href="/pdf/agreement_pd.pdf" className="text-green-600 underline" target="_blank">&nbsp;&nbsp;Согласие на обработку персональных данных</Link>.
                 </div>
               </label>
             </div>

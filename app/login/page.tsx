@@ -71,6 +71,7 @@ export default function LoginPage() {
     const email = String(form.get('email') || '').trim();
     const password = String(form.get('password') || '');
     const confirmPassword = String(form.get('confirmPassword') || '');
+    const consentAccepted = form.get('consentAccepted') === 'on';
 
     if (password !== confirmPassword) {
       setError('Passwords do not match');
@@ -79,7 +80,7 @@ export default function LoginPage() {
     }
 
     try {
-      const body = await signUpUser({ phone, email, password });
+      const body = await signUpUser({ phone, email, password, consentAccepted });
 
       if (body?.verifyUrl) {
         setInfo('Verification link sent — check your email.');
