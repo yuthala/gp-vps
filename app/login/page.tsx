@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import LoginForm from "@/app/ui/login-form";
@@ -31,7 +31,7 @@ export default function LoginPage() {
   const [botTrap, setBotTrap] = useState(""); 
 
   // 1. ОБРАБОТЧИК: Вход в аккаунт (Login)
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
     setInfo(null);
@@ -58,7 +58,7 @@ export default function LoginPage() {
   }
 
   // 2. ОБРАБОТЧИК: Регистрация нового пользователя (Sign Up)
-  async function handleSignUp(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSignUp(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
     setInfo(null);
@@ -100,7 +100,7 @@ export default function LoginPage() {
   }
 
   // 3. ОБРАБОТЧИК: Запрос ссылки на восстановление пароля (Forgot Password)
-  async function handleForgotPasswordSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleForgotPasswordSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
     setInfo(null);
