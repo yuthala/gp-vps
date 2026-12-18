@@ -9,16 +9,32 @@ import {
 import { ArrowRightIcon } from '@heroicons/react/20/solid';
 import { Button } from './button-login';
 
+function formatPhone(value: string) {
+  let digits = value.replace(/\D/g, '');
+  if (value.startsWith('+7') || (digits.length === 11 && /^[78]/.test(digits))) {
+    digits = digits.slice(1);
+  }
+  digits = digits.slice(0, 10);
+
+  let formatted = `+7(${digits.slice(0, 3)}`;
+  if (digits.length >= 3) formatted += ')';
+  if (digits.length > 3) formatted += `-${digits.slice(3, 6)}`;
+  if (digits.length > 6) formatted += ` ${digits.slice(6, 8)}`;
+  if (digits.length > 8) formatted += ` ${digits.slice(8, 10)}`;
+  return formatted;
+}
+
 export default function LoginForm({
   onSubmit,
   onSignUp,
-	onForgotPassword, 
+  onForgotPassword,
 }: {
   onSubmit?: (e: React.FormEvent<HTMLFormElement>) => void;
   onSignUp?: (e: React.FormEvent<HTMLFormElement>) => void;
-	onForgotPassword?: () => void;
+  onForgotPassword?: () => void;
 }) {
   const [isSignUp, setIsSignUp] = React.useState(false);
+  const [phone, setPhone] = React.useState('');
 
   return (
     <form onSubmit={isSignUp ? onSignUp : onSubmit} className="space-y-3">
@@ -30,17 +46,22 @@ export default function LoginForm({
           <div>
             <label
               className="py-2 block font-medium text-foreground"
-              htmlFor="name"
+              htmlFor="phone"
             >
-              Ваше имя
+              Телефон
             </label>
             <div className="relative">
               <input
                 className="peer block w-full rounded-md border border-gray-300 px-3 py-2 text-base outline-none focus:border-green-500 placeholder:text-gray-500"
-                id="name"
-                type="text"
-                name="name"
-                placeholder="Ваше имя"
+                id="phone"
+                type="tel"
+                name="phone"
+                placeholder="+7(999)-123 45 67"
+                value={phone}
+                onChange={(event) => setPhone(formatPhone(event.target.value))}
+                pattern={String.raw`\+7\(\d{3}\)-\d{3} \d{2} \d{2}`}
+                title="Введите номер в формате +7(999)-123 45 67"
+                autoComplete="tel"
                 required
               />
             </div>
@@ -110,30 +131,31 @@ export default function LoginForm({
           )}
         </div>
 
-				{/* "Забыли пароль?" placed between password wrapper and submit button wrapper */}
-				<div className="flex pt-4">
-					<button
-						type="button"
-						onClick={() => onForgotPassword?.()}
-						className="text-base text-green-600 hover:text-green-500 underline"
-					>
-						Забыли пароль?
-					</button>
-				</div>
+        {!isSignUp && (
+          <div className="flex pt-4">
+            <button
+              type="button"
+              onClick={() => onForgotPassword?.()}
+              className="text-base text-green-600 hover:text-green-500 underline"
+            >
+              Забыли пароль?
+            </button>
+          </div>
+        )}
 
-				<div className="pt-8">
-					<Button type="submit" className="w-full text-lg font-medium flex items-center justify-center gap-2">
-						<span className="text-lg font-semibold">{isSignUp ? 'Зарегистрироваться' : 'Войти'}</span>
-						<ArrowRightIcon className="h-5 w-5 text-gray-50" />
-					</Button>
-				</div>
-        <div className="pt-3 text-center text-base">
+        <div className="pt-8">
+          <Button type="submit" className="w-full text-lg font-medium flex items-center justify-center gap-2">
+            <span className="text-lg font-semibold">{isSignUp ? 'Зарегистрироваться' : 'Войти'}</span>
+            <ArrowRightIcon className="h-5 w-5 text-gray-50" />
+          </Button>
+        </div>
+        <div className="pt-5 text-center text-base">
           <button
             type="button"
             onClick={() => setIsSignUp((s) => !s)}
             className="text-green-600 hover:underline font-semibold"
           >
-            {isSignUp ? 'Назад на страницу входа' : 'Зарегистрироваться'}
+            {isSignUp ? 'Назад на страницу входа' : 'Я - новый покупатель'}
           </button>
         </div>
         <div className="flex h-8 items-end space-x-1">

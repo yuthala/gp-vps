@@ -67,7 +67,7 @@ export default function LoginPage() {
 
     setLoading(true);
     const form = new FormData(e.currentTarget);
-    const name = String(form.get('name') || '').trim();
+    const phone = String(form.get('phone') || '').trim();
     const email = String(form.get('email') || '').trim();
     const password = String(form.get('password') || '');
     const confirmPassword = String(form.get('confirmPassword') || '');
@@ -79,7 +79,7 @@ export default function LoginPage() {
     }
 
     try {
-      const body = await signUpUser({ name, email, password });
+      const body = await signUpUser({ phone, email, password });
 
       if (body?.verifyUrl) {
         setInfo('Verification link sent — check your email.');

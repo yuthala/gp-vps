@@ -11,8 +11,8 @@ import ErrorOverlay from "./ErrorOverlay";
 
 type Customer = {
   user_id: string;
-  first_name: string;
-  second_name: string;
+  first_name: string | null;
+  second_name: string | null;
   email: string;
   phone_number: string;
   bonus_balance: string;

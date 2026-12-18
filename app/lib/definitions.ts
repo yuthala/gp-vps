@@ -233,8 +233,8 @@ export interface UserEntity {
 // Интерфейс профиля клиента
 export interface ClientProfileEntity {
   user_id: string;
-  first_name: string;
-  second_name: string;
+  first_name: string | null;
+  second_name: string | null;
   phone_number: string | null;
   bonus_balance: number;
   discount_group: string;
@@ -246,8 +246,8 @@ export interface ClientProfileDTO {
   id: string;
   email: string;
   is_email_verified: boolean;
-  first_name: string;
-  second_name: string;
+  first_name: string | null;
+  second_name: string | null;
   phone_number: string | null;
   bonus_balance: string; // Из БД тип numeric часто приходит строкой во избежание потери точности
   discount_group: string;
@@ -255,8 +255,8 @@ export interface ClientProfileDTO {
 
 export type ClientProfileRow = {
   user_id: string;
-  first_name: string;
-  second_name: string;
+  first_name: string | null;
+  second_name: string | null;
   email: string;
   phone_number: string;
   bonus_balance: string;

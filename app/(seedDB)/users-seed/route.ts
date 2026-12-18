@@ -120,14 +120,15 @@ async function seedClientProfiles() {
       CREATE TABLE IF NOT EXISTS client_profiles (
       id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
       user_id UUID NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
-      first_name VARCHAR(255) NOT NULL,
-      second_name VARCHAR(255) NOT NULL,
+      first_name VARCHAR(255),
+      second_name VARCHAR(255),
       phone_number TEXT NOT NULL UNIQUE,
       email TEXT NOT NULL UNIQUE,
       bonus_balance NUMERIC(10, 2) DEFAULT 0.00 NOT NULL,
       discount_group VARCHAR(100) DEFAULT 'Standard' NOT NULL
       );
   `;
+  await makeClientProfileNamesOptional();
   await sql`ALTER TABLE client_profiles DROP COLUMN IF EXISTS date_deleted`;
   await sql`ALTER TABLE client_profiles DROP COLUMN IF EXISTS last_name`;
   await sql`ALTER TABLE client_profiles DROP CONSTRAINT IF EXISTS client_profiles_email_key`;
@@ -136,6 +137,14 @@ async function seedClientProfiles() {
   await sql`DROP INDEX IF EXISTS client_profiles_active_phone_key`;
   await sql`CREATE UNIQUE INDEX IF NOT EXISTS client_profiles_email_unique_idx ON client_profiles (LOWER(email))`;
   await sql`CREATE UNIQUE INDEX IF NOT EXISTS client_profiles_phone_unique_idx ON client_profiles (phone_number)`;
+}
+
+async function makeClientProfileNamesOptional() {
+  await sql`
+    ALTER TABLE client_profiles
+      ALTER COLUMN first_name DROP NOT NULL,
+      ALTER COLUMN second_name DROP NOT NULL
+  `;
 }
 
 /*
@@ -207,6 +216,8 @@ export async function GET(req: Request) {
     if (!user || user.email !== adminEmail) {
       redirect('/forbidden'); // Вызывает внутреннее исключение Next.js
     }
+
+    await makeClientProfileNamesOptional();
 
     await sql.begin(() => [ // убрал аргумент sql из функции sql.begin(sql) 
      //syncUsersTableStructure(),

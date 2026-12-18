@@ -31,50 +31,96 @@ function generateToken() {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { name, email, password } = body;
-    if (!name || !email || !password) {
+    const { phone, email, password } = body;
+    if (typeof phone !== 'string' || typeof email !== 'string' || typeof password !== 'string' || !phone || !email || !password) {
       return NextResponse.json({ error: 'Missing fields' }, { status: 400 });
     }
+    if (!/^\+7\(\d{3}\)-\d{3} \d{2} \d{2}$/.test(phone)) {
+      return NextResponse.json({ error: 'Invalid phone number' }, { status: 400 });
+    }
+    const phoneNumber = phone.replace(/\D/g, '');
 
     const existing = await sql`SELECT id FROM users WHERE LOWER(email) = LOWER(${email}) AND date_deleted IS NULL LIMIT 1`;
     if (existing.length) {
       return NextResponse.json({ error: 'Email already in use' }, { status: 409 });
     }
 
+    await sql`
+      DELETE FROM client_profiles cp
+      USING users u
+      WHERE cp.user_id = u.id
+        AND u.date_deleted IS NOT NULL
+        AND (LOWER(cp.email) = LOWER(${email}) OR cp.phone_number = ${phoneNumber})
+    `;
+
+    const existingPhone = await sql`
+      SELECT user_id
+      FROM client_profiles
+      WHERE phone_number = ${phoneNumber}
+      LIMIT 1
+    `;
+    if (existingPhone.length) {
+      return NextResponse.json({ error: 'Phone number already in use' }, { status: 409 });
+    }
+
     const { registration_ip, registration_device } = getRegistrationMeta(req);
     const hashed = await bcrypt.hash(password, 10);
     const token = generateToken();
 
-    await sql`
-      INSERT INTO users (
-        role,
-        email,
-        password_hash,
-        is_email_verified,
-        email_verification_token,
-        email_verified_at,
-        registration_ip,
-        registration_device,
-        created_at
-      )
-      VALUES (
-        'customer',
-        ${email},
-        ${hashed},
-        false,
-        ${token},
-        NULL,
-        ${registration_ip},
-        ${registration_device},
-        NOW()
-      )
-    `;
+    await sql.begin(async (transaction) => {
+      const [user] = await transaction`
+        INSERT INTO users (
+          role,
+          email,
+          password_hash,
+          is_email_verified,
+          email_verification_token,
+          email_verified_at,
+          registration_ip,
+          registration_device,
+          created_at
+        )
+        VALUES (
+          'customer',
+          ${email},
+          ${hashed},
+          false,
+          ${token},
+          NULL,
+          ${registration_ip},
+          ${registration_device},
+          NOW()
+        )
+        RETURNING id
+      `;
+
+      await transaction`
+        INSERT INTO client_profiles (
+          user_id,
+          first_name,
+          second_name,
+          email,
+          phone_number,
+          bonus_balance,
+          discount_group
+        )
+        VALUES (
+          ${user.id},
+          NULL,
+          NULL,
+          ${email},
+          ${phoneNumber},
+          0.00,
+          'Standard'
+        )
+      `;
+    });
 
     const base = process.env.NEXTAUTH_URL || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
     const verifyUrl = `${base.replace(/\/$/, '')}/api/auth/verify?token=${token}`;
 
     try {
-      await sendVerificationEmail(email, verifyUrl, name);
+      await sendVerificationEmail(email, verifyUrl, email);
     } catch (e) {
       console.error('Error sending verification email', e);
     }
@@ -82,6 +128,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, verifyUrl }, { status: 201 });
   } catch (err) {
     console.error('Signup error', err);
+    if (typeof err === 'object' && err !== null && 'code' in err && err.code === '23505') {
+      return NextResponse.json({ error: 'Email or phone number already in use' }, { status: 409 });
+    }
     return NextResponse.json({ error: 'Server error' }, { status: 500 });
   }
 }
