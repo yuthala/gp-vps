@@ -139,13 +139,15 @@ export async function POST(req: Request) {
     const base = process.env.NEXTAUTH_URL || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
     const verifyUrl = `${base.replace(/\/$/, '')}/api/auth/verify?token=${token}`;
 
+    let emailSent = false;
     try {
-      await sendVerificationEmail(email, verifyUrl, email);
-    } catch (e) {
-      console.error('Error sending verification email', e);
+      const delivery = await sendVerificationEmail(email, verifyUrl, email);
+      emailSent = delivery.provider === 'smtp';
+    } catch (error) {
+      console.error('Error sending verification email', error);
     }
 
-    return NextResponse.json({ ok: true, verifyUrl }, { status: 201 });
+    return NextResponse.json({ ok: true, verifyUrl, emailSent }, { status: 201 });
   } catch (err) {
     console.error('Signup error', err);
     if (typeof err === 'object' && err !== null && 'code' in err && err.code === '23505') {

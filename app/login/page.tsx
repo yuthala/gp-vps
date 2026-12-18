@@ -86,7 +86,12 @@ export default function LoginPage() {
       const body = await signUpUser({ phone, email, password, consentAccepted });
 
       if (body?.verifyUrl) {
-        setInfo('Verification link sent — check your email.');
+        if (body.emailSent) {
+          setInfo('Verification link sent — check your email.');
+        } else {
+          setError('Аккаунт создан, но письмо для подтверждения не отправлено. Попробуйте отправить его повторно.');
+          setUnverifiedEmail(email);
+        }
         return true;
       } else {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -136,7 +141,7 @@ export default function LoginPage() {
     setResendLoading(true);
     try {
       await resendVerificationEmail(unverifiedEmail);
-      setInfo('Verification email sent — check your inbox.');
+      setInfo('Письмо с подтверждением отправлено — проверьте почту.');
       setUnverifiedEmail(null);
       setError(null);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -229,7 +234,7 @@ export default function LoginPage() {
                 disabled={resendLoading}
                 className="pt-2 text-sm text-indigo-600 hover:text-indigo-500 underline disabled:opacity-50 block"
               >
-                {resendLoading ? 'Sending...' : 'Resend verification email'}
+                {resendLoading ? 'Отправка...' : 'Отправить письмо повторно'}
               </button>
             )}
           </div>

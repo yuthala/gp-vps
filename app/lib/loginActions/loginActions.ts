@@ -69,9 +69,12 @@ export async function resendVerificationEmail(email: string) {
     body: JSON.stringify({ email }),
   });
 
+  const body = await resp.json().catch(() => ({}));
   if (!resp.ok) {
-    const body = await resp.json().catch(() => ({}));
     throw new Error(body?.error || 'Failed to send verification email');
+  }
+  if (body?.emailSent !== true) {
+    throw new Error(body?.message || 'Не удалось отправить письмо с подтверждением. Попробуйте позже.');
   }
 
   return true;

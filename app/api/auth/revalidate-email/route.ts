@@ -42,15 +42,23 @@ export async function POST(req: Request) {
       WHERE id = ${user.id}
     `;
 
+    let emailSent = false;
     try {
       const base = process.env.NEXTAUTH_URL || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
       const verifyUrl = `${base.replace(/\/$/, '')}/api/auth/verify?token=${token}`;
-      await sendVerificationEmail(email, verifyUrl, user.email);
-    } catch (e) {
-      console.error('Error sending revalidation email', e);
+      const delivery = await sendVerificationEmail(email, verifyUrl, user.email);
+      emailSent = delivery.provider === 'smtp';
+    } catch (error) {
+      console.error('Error sending revalidation email', error);
     }
 
-    return NextResponse.json({ ok: true, message: 'Verification email sent to ' + email }, { status: 200 });
+    return NextResponse.json({
+      ok: true,
+      emailSent,
+      message: emailSent
+        ? 'Verification email sent to ' + email
+        : 'Не удалось отправить письмо с подтверждением. Попробуйте позже.',
+    }, { status: 200 });
   } catch (err) {
     console.error('Revalidate email error', err);
     return NextResponse.json({ error: 'Server error' }, { status: 500 });
