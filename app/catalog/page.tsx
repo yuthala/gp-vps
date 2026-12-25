@@ -2,6 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import Heading from "../ui/Heading";
 import { getDataForCatalogPage } from "../lib/actions";
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Catalog Page',
+	description: 'Explore our extensive catalog of products, featuring detailed information and images for each item.'
+};
 
 export default async function Catalog() {
 

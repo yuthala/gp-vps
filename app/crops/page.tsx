@@ -7,6 +7,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Crops Page',
+	description: 'Explore a variety of crops you can buy at Green Pato website'
 };
 
 const cropGuidePaths: Record<string, string> = {

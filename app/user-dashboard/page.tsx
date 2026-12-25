@@ -22,6 +22,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'User Dashboard',
+	description: 'Manage your personal information, view your orders, and update your account info in the user dashboard.'
 };
 
 export default function DashboardPage() {

@@ -7,6 +7,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Crop Guide Page',
+	description: 'Detailed information about specific crops, including planting, care, and harvesting tips.',
 };
 
 export default async function CropGuidePage({

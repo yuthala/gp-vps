@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Admin Dashboard',
+	description: 'Welcome to the admin dashboard, where you can manage orders, sales, clients and more'
 };
 
 export default async function HomeDashboardPage() {

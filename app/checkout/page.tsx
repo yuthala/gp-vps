@@ -2,6 +2,12 @@ import Link from "next/link";
 import { ChevronLeftIcon } from '@heroicons/react/24/outline';
 import Heading from "../ui/Heading";
 import CheckoutComponent from "@/app/ui/checkout/CheckoutComponent";
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Checkout Page',
+	description: 'Complete your purchase by providing shipping and payment information, and review your order before finalizing the checkout process.'
+};
 
 export default function CheckoutPage() {
 	return(
