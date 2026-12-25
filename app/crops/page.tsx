@@ -3,6 +3,11 @@ import Heading from "../ui/Heading";
 import { ChevronDoubleRightIcon } from '@heroicons/react/24/outline';
 import { getDataForCropPage } from "../lib/actions";
 import SortCard from "../ui/sortCards/SortCard";
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Crops Page',
+};
 
 const cropGuidePaths: Record<string, string> = {
 	чеснок: "/crop-guides/garlic",

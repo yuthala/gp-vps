@@ -3,6 +3,11 @@ import { getCropGuideBySlug } from '@/app/lib/dbActions/crop_guidesDBactions';
 import ContentSection from '@/app/ui/cropGuide/ContentSection';
 import HeroSection from '@/app/ui/cropGuide/HeroSection';
 import SortsSection from '@/app/ui/cropGuide/SortsSection';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Crop Guide Page',
+};
 
 export default async function CropGuidePage({
   params,

@@ -18,9 +18,10 @@
 
 import Heading from "../ui/Heading"; // Скорректируйте путь до вашей папки ui
 import DashboardForm from "@/app/user-dashboard/DashBoardForm";
+import { Metadata } from 'next';
 
-export const metadata = {
-  title: "Личный кабинет | Green Pato",
+export const metadata: Metadata = {
+  title: 'User Dashboard',
 };
 
 export default function DashboardPage() {
