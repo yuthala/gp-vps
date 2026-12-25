@@ -116,6 +116,11 @@ export type Delivery = {
 	imageDescription: string;
 }
 
+export type Payment = {
+	imageSrc: string;
+	imageDescription: string;
+}
+
 export type CatalogSection = {
 	title: string;
 	items: CatalogCard[];

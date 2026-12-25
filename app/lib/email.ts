@@ -310,3 +310,58 @@ export async function sendPasswordResetEmail(to: string, resetUrl: string) {
     `,
   });
 }
+
+export async function sendContactFormEmail({
+  name,
+  email,
+  message,
+}: {
+  name: string;
+  email: string;
+  message: string;
+}) {
+  if (!process.env.SMTP_HOST || !process.env.SMTP_PORT) {
+    throw new Error('SMTP configuration is missing. Please set SMTP_HOST and SMTP_PORT.');
+  }
+
+  const escapeHtml = (value: string) =>
+    value.replace(/[&<>"']/g, (character) => {
+      const entities: Record<string, string> = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      };
+      return entities[character];
+    });
+
+  const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT),
+    secure: (process.env.SMTP_SECURE || 'false') === 'true',
+    auth: process.env.SMTP_USER
+      ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+      : undefined,
+    connectionTimeout: 10000,
+    greetingTimeout: 5000,
+    socketTimeout: 30000,
+    debug: process.env.NODE_ENV === 'development',
+    logger: process.env.NODE_ENV === 'development',
+  });
+
+  await transporter.sendMail({
+    from: process.env.EMAIL_FROM || 'no-reply@example.com',
+    to: 'sales@greenpato.ru',
+    replyTo: email,
+    subject: `Сообщение с сайта Green Pato от ${name}`,
+    text: `Имя: ${name}\nE-mail: ${email}\n\nСообщение:\n${message}`,
+    html: `
+      <h2>Сообщение с сайта Green Pato</h2>
+      <p><strong>Имя:</strong> ${escapeHtml(name)}</p>
+      <p><strong>E-mail:</strong> ${escapeHtml(email)}</p>
+      <p><strong>Сообщение:</strong></p>
+      <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
+    `,
+  });
+}

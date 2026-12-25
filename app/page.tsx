@@ -1,7 +1,7 @@
 import AdvantagesSection from "./(components)/advantagesSection/AdvantagesSection";
 import CropsSection from "./(components)/cropsSection/CropsSection";
 import HeroSection from "./(components)/heroSection/HeroSection";
-import BookingSection from "./(components)/bookingSection/BookingSection";
+// import BookingSection from "./(components)/bookingSection/BookingSection";
 import DeliverySection from "./(components)/deliverySection/DeliverySection";
 import OurOzonShop from "./(components)/ourOzonShop/OurOzonShop";
 import VKSection from "./(components)/VKSection/VKSection";
@@ -17,7 +17,7 @@ export default function Home() {
 					<MainPageCardsSection />
 					<AdvantagesSection />
 					<CropsSection />
-					<BookingSection />
+					{/* <BookingSection /> */}
 					<DeliverySection />
 					<OurOzonShop />
 					<VKSection />

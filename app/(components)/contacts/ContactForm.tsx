@@ -19,10 +19,51 @@ export default function ContactForm() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [consentAccepted, setConsentAccepted] = useState(false);
+  const [isRecordingConsent, setIsRecordingConsent] = useState(false);
+  const [consentError, setConsentError] = useState<string | null>(null);
+
+  const canSubmit =
+    formData.name.trim().length > 0 &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim()) &&
+    formData.message.trim().length > 0 &&
+    consentAccepted &&
+    !isRecordingConsent &&
+    !isSubmitting;
+
+  const handleConsentChange = async (checked: boolean) => {
+    setSubmitStatus('idle');
+    setConsentError(null);
+    if (!checked) {
+      setConsentAccepted(false);
+      return;
+    }
+
+    setIsRecordingConsent(true);
+    try {
+      const response = await fetch('/api/contact/consent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ consentType: 'personal_data_processing', versionAgreed: '1.0.1' }),
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => null);
+        throw new Error(body?.error || 'Не удалось сохранить согласие.');
+      }
+      setConsentAccepted(true);
+    } catch (error) {
+      console.error('Contact consent logging error', error);
+      setConsentAccepted(false);
+      setConsentError('Не удалось сохранить согласие. Попробуйте еще раз.');
+    } finally {
+      setIsRecordingConsent(false);
+    }
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+    setSubmitStatus('idle');
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -35,16 +76,19 @@ export default function ContactForm() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, consentAccepted }),
       });
 
       if (response.ok) {
         setSubmitStatus('success');
         setFormData({ name: '', email: '', message: '' });
+        setConsentAccepted(false);
       } else {
-        setSubmitStatus('error');
+        const body = await response.json().catch(() => null);
+        throw new Error(body?.error || 'Contact form submission failed');
       }
     } catch (error) {
+      console.error('Contact form submission error', error);
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -60,7 +104,7 @@ export default function ContactForm() {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="pt-3 lg:pt-6">
                 <label htmlFor="name" className="block text-md font-semibold text-foreground pb-2">
-                  Имя
+                  Имя *
                 </label>
                 <input
                   type="text"
@@ -76,7 +120,7 @@ export default function ContactForm() {
 
               <div className="pt-3 lg:pt-6">
                 <label htmlFor="email" className="block text-md font-semibold text-foreground pb-2">
-                  E-mail
+                  E-mail *
                 </label>
                 <input
                   type="email"
@@ -92,7 +136,7 @@ export default function ContactForm() {
 
               <div className="pt-3 lg:pt-6">
                 <label htmlFor="message" className="block text-md font-semibold text-foreground pb-2">
-                  Сообщение
+                  Сообщение *
                 </label>
                 <textarea
                   id="message"
@@ -100,17 +144,21 @@ export default function ContactForm() {
                   value={formData.message}
                   onChange={handleChange}
                   required
+                  maxLength={300}
                   rows={6}
                   style={{ height: '180px' }}
                   className="bg-white border border-gray-400 p-2 rounded w-full mt-4 h-32 resize-none outline-none focus:border-green-500"
                   placeholder="Ваше сообщение"
                 />
+                <p className="mt-1 text-right text-xs text-gray-600">
+                  {formData.message.length}/300
+                </p>
               </div>
 
 							<div className="pt-4 sm:pt-8">
 								<Button
 									type="submit"
-									disabled={isSubmitting}
+									disabled={!canSubmit}
 									height={58}
 									color="#064929"
 									backgroundColor="#D3D34F"
@@ -138,13 +186,23 @@ export default function ContactForm() {
 								<Link href="/pdf/policy.pdf" className="text-green-600 underline" target="_blank">&nbsp;&nbsp; Политикой обработки персональных данных</Link>.&nbsp; 
 								<div className="flex pt-3">
 									<label className="inline-flex gap-1 pr-2 pt-1.25">
-										<input type="checkbox" defaultChecked={false} className="w-3.5 h-3.5 rounded border-gray-300 text-green-600 focus:ring-green-500" />
+										<input
+											type="checkbox"
+											checked={consentAccepted}
+											onChange={(event) => void handleConsentChange(event.target.checked)}
+											disabled={isRecordingConsent}
+											required
+											aria-label="Согласие на обработку персональных данных"
+											className="w-3.5 h-3.5 rounded border-gray-300 text-green-600 focus:ring-green-500"
+										/>
 									</label> 
 									<div>
-										<span className="text-foreground">Подтверждаю свое</span>
+										<span className="text-foreground">Подтверждаю свое </span>
 										<Link href="/pdf/agreement_pd.pdf" className="text-green-600 underline" target="_blank">&nbsp;&nbsp;Cогласие на обработку персональных данных</Link>.
 									</div>
 								</div>
+                {isRecordingConsent && <p className="pt-2 text-sm text-gray-600">Сохранение согласия...</p>}
+                {consentError && <p role="alert" className="pt-2 text-sm text-red-600">{consentError}</p>}
 							</div>
             </form>
           </div>
