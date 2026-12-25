@@ -4,6 +4,7 @@ import { inter, manrope } from "@/app/ui/fonts";
 import "@/app/globals.css";
 import Header from "@/app/ui/header/header";
 import Footer from "./ui/footer/Footer";
+import CookieBanner from "@/app/ui/CookieBanner";
 
 
 const geistSans = Geist({
@@ -43,6 +44,7 @@ export default function RootLayout({
 					{modal} 
           {modalCheckout}
 				<Footer />
+        <CookieBanner />
       </body>
     </html>
   );

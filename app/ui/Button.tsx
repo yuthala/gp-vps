@@ -19,7 +19,7 @@ export default function Button({
   ...props
 }: ButtonProps) {
   
-	//dвсота кнопки
+	//высота кнопки
   const heightStyle = {
 		40: 'h-[40px] px-6 py-2 text-base',
     52: 'h-[52px] px-6 py-3 text-base',

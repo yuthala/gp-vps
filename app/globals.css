@@ -41,6 +41,27 @@ body {
 	min-height: 100vh;
 }
 
+@keyframes cookie-banner-enter {
+	from {
+		opacity: 0;
+		transform: translateY(100%);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.cookie-banner-enter {
+	animation: cookie-banner-enter 300ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cookie-banner-enter {
+		animation: none;
+	}
+}
+
 a {
 	cursor: pointer;
 }
