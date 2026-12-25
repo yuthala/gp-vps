@@ -53,7 +53,7 @@ export default function Footer() {
 								ПУБЛИЧНАЯ ОФЕРТА
 							</Link>
 							<Link 
-								href="/sitemap" 
+								href="/sitemap.xml"
 								className="text-sm md:text-base lowercase underline hover:underline hover:opacity-80 transition w-fit"
 								target="_blank"
 							>
