@@ -13,7 +13,7 @@ const links = [
     {name: 'Каталог' , href:'/catalog'},
     {name: 'Культуры' , href:'/crops'},
     {name: 'Доставка и оплата' , href:'/#delivery'},
-    {name: 'Забронировать' , href:'/reserve'},
+    // {name: 'Забронировать' , href:'/reserve'},
     {name: 'Контакты' , href:'/#contacts'},
 ]
 
