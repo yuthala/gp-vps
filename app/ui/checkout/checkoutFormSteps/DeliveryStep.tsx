@@ -25,9 +25,9 @@ export default function DeliveryStep({ selectedDelivery, setSelectedDelivery, bo
           className="appearance-none border p-3 rounded w-full md:w-1/2 bg-gray-50 border-gray-300"
         >
           <option value="">Выберите...</option>
-          <option value="5post">5POST</option>
+          {/* <option value="5post">5POST</option>
           <option value="ozon">ОЗОН Доставка</option>
-          <option value="russian_post">Почта России</option>
+          <option value="russian_post">Почта России</option> */}
           <option value="yandex">Яндекс Доставка</option>
         </select>
         <ChevronDownIcon className="absolute top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none right-2.5 md:right-[calc(50%+10px)]" />

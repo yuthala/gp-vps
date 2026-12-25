@@ -26,6 +26,7 @@ export interface VirtualDimensions {
 
 interface DeliveryWidgetProps {
   boxes: BoxDimensions[];
+  onSelectionValidityChange?: (isValid: boolean) => void;
 }
 
 export function calculateSmart3DBox(boxes: BoxDimensions[]): VirtualDimensions {
@@ -85,7 +86,7 @@ interface deliveryInfo {
 	days: string
 }
 
-export default function DeliveryWidget({ boxes }: DeliveryWidgetProps) {
+export default function DeliveryWidget({ boxes, onSelectionValidityChange }: DeliveryWidgetProps) {
 
     const [deliveryInfo, setDeliveryInfo] = useState<deliveryInfo | null>(null);
 		// eslint-disable-next-line prefer-const
@@ -95,6 +96,9 @@ export default function DeliveryWidget({ boxes }: DeliveryWidgetProps) {
     // 1. ФУНКЦИЯ ОБРАБОТКИ (куда отправляем данные ПВЗ)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handlePickupSelect = async (data: any) => {
+    setPrice(0);
+    onSelectionValidityChange?.(false);
+
     try {
       const savedCart = localStorage.getItem('cartKey');
       const cartItems = savedCart
@@ -141,9 +145,11 @@ export default function DeliveryWidget({ boxes }: DeliveryWidgetProps) {
 			// Update delivery info in local storage
 			info.deliveryPrice = result.price
 			updateCheckoutInfo(info)
+			return true;
 
     } catch (e) {
       console.error("Ошибка расчета", e);
+			return false;
     }
   };
 
@@ -210,7 +216,12 @@ export default function DeliveryWidget({ boxes }: DeliveryWidgetProps) {
     const handlePointSelected = (event: any) => {
    
       const data = event.detail;  // Данные находятся в свойстве detail
-      handlePickupSelect(data);
+      if (!data?.id || !data.address?.full_address) {
+        onSelectionValidityChange?.(false);
+        return;
+      }
+
+      void handlePickupSelect(data).then(onSelectionValidityChange);
       console.log("ID: ", data.id);
       console.log("Адрес: ", data.address.full_address);
       console.log("Страна: ", data.address.country);

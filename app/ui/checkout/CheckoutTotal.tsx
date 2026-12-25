@@ -9,7 +9,11 @@ import Button from '../Button';
 import Link from 'next/link';
 import { getCheckoutInfo } from '../../lib/checkoutActions';
 
-export default function CheckoutTotal() {
+interface CheckoutTotalProps {
+  isCheckoutReady: boolean;
+}
+
+export default function CheckoutTotal({ isCheckoutReady }: CheckoutTotalProps) {
   const router = useRouter();
   const deliveryPrice = useCartStore((state) => state.deliveryPrice);
   const setDeliveryPrice = useCartStore((state) => state.setDeliveryPrice);
@@ -39,7 +43,7 @@ export default function CheckoutTotal() {
   );
 
   const totalSum = cartTotal + deliveryPrice;
-  const canCheckout = deliveryPrice !== 0;
+  const canCheckout = isCheckoutReady && deliveryPrice !== 0;
 
   const sendDeliveryDetails = async () => {
     if (isSendingDeliveryRequest) return false;
@@ -113,12 +117,10 @@ export default function CheckoutTotal() {
 
         <Button
           onClick={async () => {
-            if (isSendingDeliveryRequest) return;
+            if (!canCheckout || isSendingDeliveryRequest) return;
 
             const emailSent = await sendDeliveryDetails();
             if (!emailSent) return;
-
-            if (!canCheckout) return;
 
             try {
               router.push('/modal-checkout', { scroll: false });
@@ -132,8 +134,8 @@ export default function CheckoutTotal() {
           color='#064929'
           backgroundColor='#D3D34F'
           borderColor='#064929'
-          className={`uppercase text-xl font-extrabold w-full transition-all duration-200 ${isSendingDeliveryRequest ? 'opacity-50 cursor-not-allowed' : 'hover:opacity-90 hover:shadow-md active:opacity-100'}`}
-          disabled={isSendingDeliveryRequest}
+          className={`uppercase text-xl font-extrabold w-full transition-all duration-200 ${!canCheckout || isSendingDeliveryRequest ? 'opacity-50 cursor-not-allowed' : 'hover:opacity-90 hover:shadow-md active:opacity-100'}`}
+          disabled={!canCheckout || isSendingDeliveryRequest}
         >
           {isSendingDeliveryRequest ? 'Отправка...' : 'Оформить заказ'}
         </Button>
