@@ -7,10 +7,10 @@ export default function Forbidden() {
       1. Задан z-0 и pt-20 для корректного отображения под фиксированным Header.
       2. Применен общий светлый градиент фона bg-gradient-to-b от #F2F9ED до #FFFFFF.
     */
-    <main className="relative z-0 min-h-[calc(100vh-4rem)] w-full flex flex-col items-center justify-center bg-gradient-to-b from-[#F2F9ED] to-[#FFFFFF] text-[#064929] font-sans select-none px-4 pt-20 pb-10">
+    <main className="relative z-0 min-h-[calc(100vh-4rem)] w-full flex flex-col items-center justify-center bg-linear-to-b from-[#F2F9ED] to-[#FFFFFF] text-[#064929] font-sans select-none px-4 pt-20 pb-10">
       
       {/* Белая карточка с рамкой и тенью из вашего общего дизайна */}
-      <div className="relative z-10 w-full max-w-[680px] p-6 md:p-8 bg-white border border-[#064929]/12 rounded-[30px] shadow-[0_32px_80px_rgba(6,73,41,0.08)] text-left">
+      <div className="relative z-10 w-full max-w-170 p-6 md:p-8 bg-white border border-[#064929]/12 rounded-[30px] shadow-[0_32px_80px_rgba(6,73,41,0.08)] text-left">
         
         {/* Верхний лейбл-индикатор */}
         <div className="inline-flex items-center gap-2.5 text-[0.85rem] font-bold tracking-[0.18em] uppercase text-[#40AD52] mb-6">

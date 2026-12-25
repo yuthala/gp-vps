@@ -20,12 +20,40 @@ export async function sendVerificationEmail(to: string, verifyUrl: string, name?
         logger: process.env.NODE_ENV === 'development',
       });
 
+      const htmlBody = `<!DOCTYPE html>
+				<html lang="en">
+					<head>
+						<meta charset="UTF-8" />
+						<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+						<title>Verify your email</title>
+					</head>
+					<body style="margin:0;padding:0;background:#F2F9ED;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
+						<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#F2F9ED;padding:24px;">
+							<tr>
+								<td align="center">
+									<table width="600" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFFFFF;border-radius:24px;overflow:hidden;box-shadow:0 24px 80px rgba(6,73,41,0.08);">
+										<tr>
+											<td style="padding:32px;color:#334155;">
+												<p style="font-size:16px;line-height:1.75;margin:0 0 16px;">Hi ${name || ''},</p>
+												<p style="font-size:16px;line-height:1.75;margin:0 0 24px;">
+													Please verify your email by clicking
+													<a href="${verifyUrl}" style="display:inline-block;padding:14px 30px;border-radius:999px;background:#0F766E;color:#FFFFFF;font-weight:700;text-decoration:none;">this link</a>.
+												</p>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+					</body>
+				</html>`;
+
       const mail = {
         from: process.env.EMAIL_FROM || 'no-reply@example.com',
         to,
         subject: 'Verify your email',
         text: `Hi ${name || ''},\n\nPlease verify your email by visiting: ${verifyUrl}`,
-        html: `<p>Hi ${name || ''},</p><p>Please verify your email by clicking <a href="${verifyUrl}">this link</a>.</p>`,
+        html: htmlBody,
       };
 
       await transporter.verify();
