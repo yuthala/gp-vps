@@ -18,7 +18,7 @@ function subscribe(onStoreChange: () => void) {
 }
 
 function getConsentSnapshot() {
-  return localStorage.getItem(consentKey) === 'true';
+  return sessionStorage.getItem(consentKey) === 'true';
 }
 
 function getServerSnapshot() {
@@ -33,7 +33,7 @@ export default function CookieBanner() {
   );
 
   const handleAccept = () => {
-    localStorage.setItem(consentKey, 'true');
+    sessionStorage.setItem(consentKey, 'true');
     window.dispatchEvent(new Event(consentChangeEvent));
   };
 
@@ -42,28 +42,28 @@ export default function CookieBanner() {
   return (
     <aside
       aria-label="Уведомление об использовании файлов cookie"
-      className="cookie-banner-enter fixed inset-x-0 bottom-0 z-[100] bg-(--accent) text-(--foreground) shadow-[0_-4px_20px_rgba(6,73,41,0.12)]"
+      className="cookie-banner-enter fixed inset-x-0 bottom-0 z-100 bg-(--accent) text-foreground shadow-[0_-4px_20px_rgba(6,73,41,0.12)]"
     >
-      <div className="mx-auto flex max-w-7xl flex-col items-start gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6">
-        <p className="m-0 text-left text-xs leading-relaxed sm:text-sm">
-          Для повышения удобства работы с сайтом используются файлы cookie. Продолжая навигацию по сайту, вы соглашаетесь с{' '}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-6">
+        <p className="m-0 min-w-0 flex-1 text-left text-sm leading-relaxed sm:text-base">
+          Для повышения удобства работы с сайтом используются файлы cookie. Продолжая пользоваться сайтом, вы соглашаетесь с{' '}
           <Link
             href="/pdf/policy.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="underline underline-offset-2 hover:opacity-80"
           >
-            Политикой безопасности
+            Политикой обработки персональных данных.
           </Link>
         </p>
         <Button
           type="button"
           onClick={handleAccept}
           height={40}
-          color="#064929"
-          backgroundColor="#D3D34F"
+          color="#F2F9ED"
+          backgroundColor="#40AD52"
           borderColor="#064929"
-          className="shrink-0 self-end whitespace-nowrap text-sm font-semibold hover:opacity-90 hover:shadow-md active:opacity-100 sm:self-center"
+          className="ml-auto shrink-0 self-center whitespace-nowrap text-sm font-semibold hover:opacity-90 hover:shadow-md active:opacity-100"
         >
           Хорошо
         </Button>
