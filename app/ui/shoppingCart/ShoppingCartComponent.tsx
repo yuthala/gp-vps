@@ -92,7 +92,7 @@ export default function ShoppingCartComponent() {
 							<Link href="/catalog">
 								<Button
 									color='#064929'
-									className="text-lg font-extrabold uppercase w-full"
+									className="text-lg font-extrabold uppercase w-full hover:opacity-90 hover:shadow-md active:opacity-100"
 									borderColor='#064929'
 									style={{ width: '300px' }}
 								>Продолжить покупки</Button>
@@ -102,7 +102,7 @@ export default function ShoppingCartComponent() {
 								<Button
 									backgroundColor='#40AD52'
 									color='text-white'
-									className="text-lg font-extrabold uppercase w-full"
+									className="text-lg font-extrabold uppercase w-full hover:opacity-90 hover:shadow-md active:opacity-100"
 									borderColor='#064929'
 									style={{ width: '300px' }}
 								>Перейти к оформлению</Button>
