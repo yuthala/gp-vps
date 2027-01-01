@@ -42,7 +42,7 @@ export default function Contacts() {
 								/>
 								<div className="flex flex-col md:items-center justify-center gap-1">
 									<Link href="mailto:sales@greenpato.ru" className="text-lg sm:text-xl font-bold text-foreground underline" target="_blank">Электронная почта</Link>
-									<Link href="mailto:sales@greenpato.ru" className="text-lg sm:text-xl font-light text-foreground underline underline-offset-3" target="_blank">sales@greenpato.ru</Link>
+									{/* <Link href="mailto:sales@greenpato.ru" className="text-lg sm:text-xl font-light text-foreground underline underline-offset-3" target="_blank">sales@greenpato.ru</Link> */}
 								</div>
 							</div>
 						</div>
