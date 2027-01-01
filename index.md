@@ -1,0 +1,618 @@
+# Project File and Function Index
+
+Generated project index for `gp-vps`: Next.js 16 application with App Router, React 19, PostgreSQL, Redis, NextAuth, and Yandex Delivery integration.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Create a production build |
+| `pnpm start` | Start the production server |
+| `pnpm lint` | Run ESLint |
+
+## Top-Level Structure
+
+- `.gitignore`
+- `README.md`
+- `ToDo.ts`
+- `app/`
+- `bugs.ts`
+- `eslint.config.mjs`
+- `next-env.d.ts`
+- `next.config.ts`
+- `package.json`
+- `pnpm-lock.yaml`
+- `pnpm-workspace.yaml`
+- `postcss.config.mjs`
+- `proxy.ts`
+- `public/`
+- `tsconfig.json`
+- `tsconfig.tsbuildinfo`
+
+## Source Files
+
+- [`ToDo.ts`](./ToDo.ts)
+- [`app/(components)/VKSection/VKSection.tsx`](./app/(components)/VKSection/VKSection.tsx)
+- [`app/(components)/advantagesSection/AdvantagesSection.tsx`](./app/(components)/advantagesSection/AdvantagesSection.tsx)
+- [`app/(components)/bookingSection/BookingSection.tsx`](./app/(components)/bookingSection/BookingSection.tsx)
+- [`app/(components)/contacts/ContactForm.tsx`](./app/(components)/contacts/ContactForm.tsx)
+- [`app/(components)/contacts/Contacts.tsx`](./app/(components)/contacts/Contacts.tsx)
+- [`app/(components)/cropsSection/CropsCards.tsx`](./app/(components)/cropsSection/CropsCards.tsx)
+- [`app/(components)/cropsSection/CropsSection.tsx`](./app/(components)/cropsSection/CropsSection.tsx)
+- [`app/(components)/deliverySection/DeliverySection.tsx`](./app/(components)/deliverySection/DeliverySection.tsx)
+- [`app/(components)/heroSection/HeroSection.tsx`](./app/(components)/heroSection/HeroSection.tsx)
+- [`app/(components)/mainPageCardsSection/MainPageCardsSection.tsx`](./app/(components)/mainPageCardsSection/MainPageCardsSection.tsx)
+- [`app/(components)/ourOzonShop/OurOzonShop.tsx`](./app/(components)/ourOzonShop/OurOzonShop.tsx)
+- [`app/(seedDB)/inventory-seed/route.ts`](./app/(seedDB)/inventory-seed/route.ts)
+- [`app/(seedDB)/migrate/route.ts`](./app/(seedDB)/migrate/route.ts)
+- [`app/(seedDB)/orders-seed/route.ts`](./app/(seedDB)/orders-seed/route.ts)
+- [`app/(seedDB)/ordersDBMigrations/route.ts`](./app/(seedDB)/ordersDBMigrations/route.ts)
+- [`app/(seedDB)/products-seed/route.ts`](./app/(seedDB)/products-seed/route.ts)
+- [`app/(seedDB)/test-route/route.ts`](./app/(seedDB)/test-route/route.ts)
+- [`app/(seedDB)/users-seed/route.ts`](./app/(seedDB)/users-seed/route.ts)
+- [`app/@modal/(.)dashboard/customers/[userId]/edit/page.tsx`](./app/@modal/(.)dashboard/customers/[userId]/edit/page.tsx)
+- [`app/@modal/(.)dashboard/customers/create/page.tsx`](./app/@modal/(.)dashboard/customers/create/page.tsx)
+- [`app/@modal/(.)dashboard/staff/[userId]/edit/page.tsx`](./app/@modal/(.)dashboard/staff/[userId]/edit/page.tsx)
+- [`app/@modal/(.)dashboard/staff/create/page.tsx`](./app/@modal/(.)dashboard/staff/create/page.tsx)
+- [`app/@modal/(.)modal-cart/page.tsx`](./app/@modal/(.)modal-cart/page.tsx)
+- [`app/@modal/catalog/page.tsx`](./app/@modal/catalog/page.tsx)
+- [`app/@modal/default.tsx`](./app/@modal/default.tsx)
+- [`app/@modal/shopping-cart/page.tsx`](./app/@modal/shopping-cart/page.tsx)
+- [`app/@modalCheckout/(.)modal-checkout/page.tsx`](./app/@modalCheckout/(.)modal-checkout/page.tsx)
+- [`app/@modalCheckout/catalog/page.tsx`](./app/@modalCheckout/catalog/page.tsx)
+- [`app/@modalCheckout/default.tsx`](./app/@modalCheckout/default.tsx)
+- [`app/api/admin/orders/[orderId]/cancel/route.ts`](./app/api/admin/orders/[orderId]/cancel/route.ts)
+- [`app/api/auth/[...nextauth]/route.ts`](./app/api/auth/[...nextauth]/route.ts)
+- [`app/api/auth/forgot-password/route.ts`](./app/api/auth/forgot-password/route.ts)
+- [`app/api/auth/reset-password/route.ts`](./app/api/auth/reset-password/route.ts)
+- [`app/api/auth/revalidate-email/route.ts`](./app/api/auth/revalidate-email/route.ts)
+- [`app/api/auth/signup/route.ts`](./app/api/auth/signup/route.ts)
+- [`app/api/auth/verify/route.ts`](./app/api/auth/verify/route.ts)
+- [`app/api/checkout/create-account/route.ts`](./app/api/checkout/create-account/route.ts)
+- [`app/api/checkout/create-order/route.ts`](./app/api/checkout/create-order/route.ts)
+- [`app/api/consent/route.ts`](./app/api/consent/route.ts)
+- [`app/api/delivery/calculate/route.ts`](./app/api/delivery/calculate/route.ts)
+- [`app/api/delivery/dimensions/route.ts`](./app/api/delivery/dimensions/route.ts)
+- [`app/api/delivery/draft/route.ts`](./app/api/delivery/draft/route.ts)
+- [`app/api/hello/route.ts`](./app/api/hello/route.ts)
+- [`app/api/order/confirm/route.ts`](./app/api/order/confirm/route.ts)
+- [`app/api/order/delivery-details/route.ts`](./app/api/order/delivery-details/route.ts)
+- [`app/api/orders/[orderId]/yandex-info/route.ts`](./app/api/orders/[orderId]/yandex-info/route.ts)
+- [`app/api/session/route.ts`](./app/api/session/route.ts)
+- [`app/api/session/validate/route.ts`](./app/api/session/validate/route.ts)
+- [`app/booking/page.tsx`](./app/booking/page.tsx)
+- [`app/catalog/[title]/[wideCard]/error.tsx`](./app/catalog/[title]/[wideCard]/error.tsx)
+- [`app/catalog/[title]/[wideCard]/loading.tsx`](./app/catalog/[title]/[wideCard]/loading.tsx)
+- [`app/catalog/[title]/[wideCard]/page.tsx`](./app/catalog/[title]/[wideCard]/page.tsx)
+- [`app/catalog/[title]/error.tsx`](./app/catalog/[title]/error.tsx)
+- [`app/catalog/[title]/loading.tsx`](./app/catalog/[title]/loading.tsx)
+- [`app/catalog/[title]/page.tsx`](./app/catalog/[title]/page.tsx)
+- [`app/catalog/page.tsx`](./app/catalog/page.tsx)
+- [`app/checkout/page.tsx`](./app/checkout/page.tsx)
+- [`app/crops/[title]/page.tsx`](./app/crops/[title]/page.tsx)
+- [`app/crops/page.tsx`](./app/crops/page.tsx)
+- [`app/dashboard/(overview)/loading.tsx`](./app/dashboard/(overview)/loading.tsx)
+- [`app/dashboard/(overview)/page.tsx`](./app/dashboard/(overview)/page.tsx)
+- [`app/dashboard/add-product/(.)success/[sku]/page.tsx`](./app/dashboard/add-product/(.)success/[sku]/page.tsx)
+- [`app/dashboard/add-product/LogisticsSection.tsx`](./app/dashboard/add-product/LogisticsSection.tsx)
+- [`app/dashboard/add-product/initialData.ts`](./app/dashboard/add-product/initialData.ts)
+- [`app/dashboard/add-product/page.tsx`](./app/dashboard/add-product/page.tsx)
+- [`app/dashboard/customers/[userId]/edit/page.tsx`](./app/dashboard/customers/[userId]/edit/page.tsx)
+- [`app/dashboard/customers/create/page.tsx`](./app/dashboard/customers/create/page.tsx)
+- [`app/dashboard/customers/loading.tsx`](./app/dashboard/customers/loading.tsx)
+- [`app/dashboard/customers/page.tsx`](./app/dashboard/customers/page.tsx)
+- [`app/dashboard/invoices/[id]/edit/page.tsx`](./app/dashboard/invoices/[id]/edit/page.tsx)
+- [`app/dashboard/invoices/create/page.tsx`](./app/dashboard/invoices/create/page.tsx)
+- [`app/dashboard/invoices/page.tsx`](./app/dashboard/invoices/page.tsx)
+- [`app/dashboard/layout.tsx`](./app/dashboard/layout.tsx)
+- [`app/dashboard/orders/OrderActions.tsx`](./app/dashboard/orders/OrderActions.tsx)
+- [`app/dashboard/orders/OrdersTable.tsx`](./app/dashboard/orders/OrdersTable.tsx)
+- [`app/dashboard/orders/loading.tsx`](./app/dashboard/orders/loading.tsx)
+- [`app/dashboard/orders/page.tsx`](./app/dashboard/orders/page.tsx)
+- [`app/dashboard/product-cards/(.)delete/[id]/page.tsx`](./app/dashboard/product-cards/(.)delete/[id]/page.tsx)
+- [`app/dashboard/product-cards/(.)stock/[sku]/inventory-stock-modal.tsx`](./app/dashboard/product-cards/(.)stock/[sku]/inventory-stock-modal.tsx)
+- [`app/dashboard/product-cards/(.)stock/[sku]/page.tsx`](./app/dashboard/product-cards/(.)stock/[sku]/page.tsx)
+- [`app/dashboard/product-cards/page.tsx`](./app/dashboard/product-cards/page.tsx)
+- [`app/dashboard/products/[id]/edit/(.)success/[sku]/page.tsx`](./app/dashboard/products/[id]/edit/(.)success/[sku]/page.tsx)
+- [`app/dashboard/products/[id]/edit/ArrayFields.tsx`](./app/dashboard/products/[id]/edit/ArrayFields.tsx)
+- [`app/dashboard/products/[id]/edit/EditLogisticsSection.tsx`](./app/dashboard/products/[id]/edit/EditLogisticsSection.tsx)
+- [`app/dashboard/products/[id]/edit/MainFields.tsx`](./app/dashboard/products/[id]/edit/MainFields.tsx)
+- [`app/dashboard/products/[id]/edit/SKUFields.tsx`](./app/dashboard/products/[id]/edit/SKUFields.tsx)
+- [`app/dashboard/products/[id]/edit/TextFields.tsx`](./app/dashboard/products/[id]/edit/TextFields.tsx)
+- [`app/dashboard/products/[id]/edit/edit-form.tsx`](./app/dashboard/products/[id]/edit/edit-form.tsx)
+- [`app/dashboard/products/[id]/edit/page.tsx`](./app/dashboard/products/[id]/edit/page.tsx)
+- [`app/dashboard/products/[id]/edit/types.ts`](./app/dashboard/products/[id]/edit/types.ts)
+- [`app/dashboard/staff/[userId]/edit/page.tsx`](./app/dashboard/staff/[userId]/edit/page.tsx)
+- [`app/dashboard/staff/create/page.tsx`](./app/dashboard/staff/create/page.tsx)
+- [`app/dashboard/staff/loading.tsx`](./app/dashboard/staff/loading.tsx)
+- [`app/dashboard/staff/page.tsx`](./app/dashboard/staff/page.tsx)
+- [`app/error.tsx`](./app/error.tsx)
+- [`app/favicon.ico`](./app/favicon.ico)
+- [`app/forbidden/page.tsx`](./app/forbidden/page.tsx)
+- [`app/globals.css`](./app/globals.css)
+- [`app/globals.d.ts`](./app/globals.d.ts)
+- [`app/hello-loading/error.tsx`](./app/hello-loading/error.tsx)
+- [`app/hello-loading/loading.tsx`](./app/hello-loading/loading.tsx)
+- [`app/hello-loading/page.tsx`](./app/hello-loading/page.tsx)
+- [`app/hello-skel/error.tsx`](./app/hello-skel/error.tsx)
+- [`app/hello-skel/page.tsx`](./app/hello-skel/page.tsx)
+- [`app/layout.tsx`](./app/layout.tsx)
+- [`app/lib/actions.ts`](./app/lib/actions.ts)
+- [`app/lib/adminAuth.ts`](./app/lib/adminAuth.ts)
+- [`app/lib/checkoutActions.ts`](./app/lib/checkoutActions.ts)
+- [`app/lib/checkoutCustomerToken.ts`](./app/lib/checkoutCustomerToken.ts)
+- [`app/lib/customerModalUtils.ts`](./app/lib/customerModalUtils.ts)
+- [`app/lib/data.ts`](./app/lib/data.ts)
+- [`app/lib/dbActions/inventoryDBActions.ts`](./app/lib/dbActions/inventoryDBActions.ts)
+- [`app/lib/dbActions/ordersDBActions/orderNumberMigration.ts`](./app/lib/dbActions/ordersDBActions/orderNumberMigration.ts)
+- [`app/lib/dbActions/ordersDBActions/ordersDBActions.ts`](./app/lib/dbActions/ordersDBActions/ordersDBActions.ts)
+- [`app/lib/dbActions/ordersDBActions/ordersTypes.ts`](./app/lib/dbActions/ordersDBActions/ordersTypes.ts)
+- [`app/lib/dbActions/productsDBactions.ts`](./app/lib/dbActions/productsDBactions.ts)
+- [`app/lib/dbActions/usersDBactions.ts`](./app/lib/dbActions/usersDBactions.ts)
+- [`app/lib/definitions.ts`](./app/lib/definitions.ts)
+- [`app/lib/email.ts`](./app/lib/email.ts)
+- [`app/lib/loginActions/loginActions.ts`](./app/lib/loginActions/loginActions.ts)
+- [`app/lib/mock-cart.ts`](./app/lib/mock-cart.ts)
+- [`app/lib/nextauth-adapter.ts`](./app/lib/nextauth-adapter.ts)
+- [`app/lib/placeholder-data.ts`](./app/lib/placeholder-data.ts)
+- [`app/lib/redis.ts`](./app/lib/redis.ts)
+- [`app/lib/shoppingCartActions.ts`](./app/lib/shoppingCartActions.ts)
+- [`app/lib/staffModalUtils.ts`](./app/lib/staffModalUtils.ts)
+- [`app/lib/useCartStore.ts`](./app/lib/useCartStore.ts)
+- [`app/lib/utils.ts`](./app/lib/utils.ts)
+- [`app/login/error.tsx`](./app/login/error.tsx)
+- [`app/login/loading.tsx`](./app/login/loading.tsx)
+- [`app/login/page.tsx`](./app/login/page.tsx)
+- [`app/login/reset-password/page.tsx`](./app/login/reset-password/page.tsx)
+- [`app/not-found.tsx`](./app/not-found.tsx)
+- [`app/page.tsx`](./app/page.tsx)
+- [`app/search/loading.tsx`](./app/search/loading.tsx)
+- [`app/search/page.tsx`](./app/search/page.tsx)
+- [`app/shopping-cart/page.tsx`](./app/shopping-cart/page.tsx)
+- [`app/test/page.tsx`](./app/test/page.tsx)
+- [`app/ui/Button.tsx`](./app/ui/Button.tsx)
+- [`app/ui/Heading.tsx`](./app/ui/Heading.tsx)
+- [`app/ui/IconButton.tsx`](./app/ui/IconButton.tsx)
+- [`app/ui/Pricing.tsx`](./app/ui/Pricing.tsx)
+- [`app/ui/Tag.tsx`](./app/ui/Tag.tsx)
+- [`app/ui/TagList.tsx`](./app/ui/TagList.tsx)
+- [`app/ui/button-login.tsx`](./app/ui/button-login.tsx)
+- [`app/ui/checkout/CheckoutComponent.tsx`](./app/ui/checkout/CheckoutComponent.tsx)
+- [`app/ui/checkout/CheckoutForm.tsx`](./app/ui/checkout/CheckoutForm.tsx)
+- [`app/ui/checkout/CheckoutFormNew.tsx`](./app/ui/checkout/CheckoutFormNew.tsx)
+- [`app/ui/checkout/CheckoutModal.tsx`](./app/ui/checkout/CheckoutModal.tsx)
+- [`app/ui/checkout/CheckoutNotification.tsx`](./app/ui/checkout/CheckoutNotification.tsx)
+- [`app/ui/checkout/CheckoutTotal.tsx`](./app/ui/checkout/CheckoutTotal.tsx)
+- [`app/ui/checkout/PaymentSelector.tsx`](./app/ui/checkout/PaymentSelector.tsx)
+- [`app/ui/checkout/ShoppingCartComponent.tsx`](./app/ui/checkout/ShoppingCartComponent.tsx)
+- [`app/ui/checkout/ShoppingCartLineCheckout.tsx`](./app/ui/checkout/ShoppingCartLineCheckout.tsx)
+- [`app/ui/checkout/checkoutFormSteps/DeliveryStep.tsx`](./app/ui/checkout/checkoutFormSteps/DeliveryStep.tsx)
+- [`app/ui/checkout/checkoutFormSteps/HoneypotImput.tsx`](./app/ui/checkout/checkoutFormSteps/HoneypotImput.tsx)
+- [`app/ui/checkout/checkoutFormSteps/PaymentStep.tsx`](./app/ui/checkout/checkoutFormSteps/PaymentStep.tsx)
+- [`app/ui/checkout/checkoutFormSteps/ReceiverStep.tsx`](./app/ui/checkout/checkoutFormSteps/ReceiverStep.tsx)
+- [`app/ui/counter/Counter.tsx`](./app/ui/counter/Counter.tsx)
+- [`app/ui/dashboard/CustomerModal.tsx`](./app/ui/dashboard/CustomerModal.tsx)
+- [`app/ui/dashboard/CustomerProfileForm.tsx`](./app/ui/dashboard/CustomerProfileForm.tsx)
+- [`app/ui/dashboard/DeleteButton.tsx`](./app/ui/dashboard/DeleteButton.tsx)
+- [`app/ui/dashboard/ErrorOverlay.tsx`](./app/ui/dashboard/ErrorOverlay.tsx)
+- [`app/ui/dashboard/ModalCancelButton.tsx`](./app/ui/dashboard/ModalCancelButton.tsx)
+- [`app/ui/dashboard/StaffProfileForm.tsx`](./app/ui/dashboard/StaffProfileForm.tsx)
+- [`app/ui/dashboard/StatusOverlay.tsx`](./app/ui/dashboard/StatusOverlay.tsx)
+- [`app/ui/dashboard/cards.tsx`](./app/ui/dashboard/cards.tsx)
+- [`app/ui/dashboard/latest-invoices.tsx`](./app/ui/dashboard/latest-invoices.tsx)
+- [`app/ui/dashboard/nav-links.tsx`](./app/ui/dashboard/nav-links.tsx)
+- [`app/ui/dashboard/revenue-chart.tsx`](./app/ui/dashboard/revenue-chart.tsx)
+- [`app/ui/dashboard/sidenav.tsx`](./app/ui/dashboard/sidenav.tsx)
+- [`app/ui/fonts.ts`](./app/ui/fonts.ts)
+- [`app/ui/footer/Footer.tsx`](./app/ui/footer/Footer.tsx)
+- [`app/ui/gp-logo.tsx`](./app/ui/gp-logo.tsx)
+- [`app/ui/header/cartBadge.tsx`](./app/ui/header/cartBadge.tsx)
+- [`app/ui/header/header-bottom-links.tsx`](./app/ui/header/header-bottom-links.tsx)
+- [`app/ui/header/header-top-liks.tsx`](./app/ui/header/header-top-liks.tsx)
+- [`app/ui/header/header.tsx`](./app/ui/header/header.tsx)
+- [`app/ui/header/mobile-menu.tsx`](./app/ui/header/mobile-menu.tsx)
+- [`app/ui/invoices/breadcrumbs.tsx`](./app/ui/invoices/breadcrumbs.tsx)
+- [`app/ui/invoices/buttons.tsx`](./app/ui/invoices/buttons.tsx)
+- [`app/ui/invoices/create-form.tsx`](./app/ui/invoices/create-form.tsx)
+- [`app/ui/invoices/edit-form.tsx`](./app/ui/invoices/edit-form.tsx)
+- [`app/ui/invoices/pagination.tsx`](./app/ui/invoices/pagination.tsx)
+- [`app/ui/invoices/status.tsx`](./app/ui/invoices/status.tsx)
+- [`app/ui/invoices/table.tsx`](./app/ui/invoices/table.tsx)
+- [`app/ui/login-form.tsx`](./app/ui/login-form.tsx)
+- [`app/ui/orders/YandexRequestInfo.tsx`](./app/ui/orders/YandexRequestInfo.tsx)
+- [`app/ui/productCard/AdditionalInfoProduct.tsx`](./app/ui/productCard/AdditionalInfoProduct.tsx)
+- [`app/ui/productCard/PackageSelector.tsx`](./app/ui/productCard/PackageSelector.tsx)
+- [`app/ui/productCard/ProductCard.tsx`](./app/ui/productCard/ProductCard.tsx)
+- [`app/ui/productCard/ProductDetails.tsx`](./app/ui/productCard/ProductDetails.tsx)
+- [`app/ui/productCard/ProductImage.tsx`](./app/ui/productCard/ProductImage.tsx)
+- [`app/ui/productCard/status.tsx`](./app/ui/productCard/status.tsx)
+- [`app/ui/recommendedProducts/MiniProductCardComponent.tsx`](./app/ui/recommendedProducts/MiniProductCardComponent.tsx)
+- [`app/ui/recommendedProducts/RecommendedProducts.tsx`](./app/ui/recommendedProducts/RecommendedProducts.tsx)
+- [`app/ui/search.tsx`](./app/ui/search.tsx)
+- [`app/ui/shoppingCart/ShoppingCartComponent.tsx`](./app/ui/shoppingCart/ShoppingCartComponent.tsx)
+- [`app/ui/shoppingCart/ShoppingCartLine.tsx`](./app/ui/shoppingCart/ShoppingCartLine.tsx)
+- [`app/ui/shoppingCart/cartEmpty.tsx`](./app/ui/shoppingCart/cartEmpty.tsx)
+- [`app/ui/shoppingCart/cartModal.tsx`](./app/ui/shoppingCart/cartModal.tsx)
+- [`app/ui/shoppingCart/cartNotification.tsx`](./app/ui/shoppingCart/cartNotification.tsx)
+- [`app/ui/shoppingCart/caseNumber.tsx`](./app/ui/shoppingCart/caseNumber.tsx)
+- [`app/ui/shoppingCart/priceComponent.tsx`](./app/ui/shoppingCart/priceComponent.tsx)
+- [`app/ui/skeletons.tsx`](./app/ui/skeletons.tsx)
+- [`app/ui/user-dashboard/user-nav-links.tsx`](./app/ui/user-dashboard/user-nav-links.tsx)
+- [`app/ui/user-dashboard/user-sidenav.tsx`](./app/ui/user-dashboard/user-sidenav.tsx)
+- [`app/ui/yandexDelivery/YandexDelivery.tsx`](./app/ui/yandexDelivery/YandexDelivery.tsx)
+- [`app/user-dashboard/DashBoardForm.tsx`](./app/user-dashboard/DashBoardForm.tsx)
+- [`app/user-dashboard/layout.tsx`](./app/user-dashboard/layout.tsx)
+- [`app/user-dashboard/loading.tsx`](./app/user-dashboard/loading.tsx)
+- [`app/user-dashboard/page.tsx`](./app/user-dashboard/page.tsx)
+- [`app/user-dashboard/user-orders/page.tsx`](./app/user-dashboard/user-orders/page.tsx)
+- [`app/verify/page.tsx`](./app/verify/page.tsx)
+- [`app/yandexDeliveryWidget/page.tsx`](./app/yandexDeliveryWidget/page.tsx)
+- [`bugs.ts`](./bugs.ts)
+- [`eslint.config.mjs`](./eslint.config.mjs)
+- [`next-env.d.ts`](./next-env.d.ts)
+- [`next.config.ts`](./next.config.ts)
+- [`postcss.config.mjs`](./postcss.config.mjs)
+- [`proxy.ts`](./proxy.ts)
+
+## Configuration and Package Files
+
+- [`README.md`](./README.md)
+- [`eslint.config.mjs`](./eslint.config.mjs)
+- [`next-env.d.ts`](./next-env.d.ts)
+- [`next.config.ts`](./next.config.ts)
+- [`package.json`](./package.json)
+- [`pnpm-lock.yaml`](./pnpm-lock.yaml)
+- [`pnpm-workspace.yaml`](./pnpm-workspace.yaml)
+- [`postcss.config.mjs`](./postcss.config.mjs)
+- [`tsconfig.json`](./tsconfig.json)
+
+## Public Assets
+
+- [`public/VK/qr.png`](./public/VK/qr.png)
+- [`public/VK/vk-logo.svg`](./public/VK/vk-logo.svg)
+- [`public/advantagesSection/adv-1.svg`](./public/advantagesSection/adv-1.svg)
+- [`public/advantagesSection/adv-2.svg`](./public/advantagesSection/adv-2.svg)
+- [`public/advantagesSection/adv-3.svg`](./public/advantagesSection/adv-3.svg)
+- [`public/advantagesSection/adv-4.svg`](./public/advantagesSection/adv-4.svg)
+- [`public/catalog/bulb.webp`](./public/catalog/bulb.webp)
+- [`public/catalog/odnozubok.webp`](./public/catalog/odnozubok.webp)
+- [`public/catalog/seeds.webp`](./public/catalog/seeds.webp)
+- [`public/catalog/sevok.webp`](./public/catalog/sevok.webp)
+- [`public/catalog/shalot.webp`](./public/catalog/shalot.webp)
+- [`public/catalog/zubok.webp`](./public/catalog/zubok.webp)
+- [`public/contacts/email-logo.svg`](./public/contacts/email-logo.svg)
+- [`public/contacts/max-logo.webp`](./public/contacts/max-logo.webp)
+- [`public/contacts/tg-logo.svg`](./public/contacts/tg-logo.svg)
+- [`public/cropsSection/crops-1.webp`](./public/cropsSection/crops-1.webp)
+- [`public/cropsSection/crops-2.webp`](./public/cropsSection/crops-2.webp)
+- [`public/cropsSection/crops-3.webp`](./public/cropsSection/crops-3.webp)
+- [`public/cropsSection/garlic.webp`](./public/cropsSection/garlic.webp)
+- [`public/cropsSection/onion.webp`](./public/cropsSection/onion.webp)
+- [`public/cropsSection/shalot.webp`](./public/cropsSection/shalot.webp)
+- [`public/deliverySection/5post.jpg`](./public/deliverySection/5post.jpg)
+- [`public/deliverySection/boxberry.jpg`](./public/deliverySection/boxberry.jpg)
+- [`public/deliverySection/cdek.jpg`](./public/deliverySection/cdek.jpg)
+- [`public/deliverySection/ozon.jpg`](./public/deliverySection/ozon.jpg)
+- [`public/deliverySection/pochta.jpg`](./public/deliverySection/pochta.jpg)
+- [`public/deliverySection/yadelivery.jpg`](./public/deliverySection/yadelivery.jpg)
+- [`public/file.svg`](./public/file.svg)
+- [`public/globe.svg`](./public/globe.svg)
+- [`public/greenPato-logo.webp`](./public/greenPato-logo.webp)
+- [`public/header/logo.png`](./public/header/logo.png)
+- [`public/header/person.svg`](./public/header/person.svg)
+- [`public/header/shopping_cart.svg`](./public/header/shopping_cart.svg)
+- [`public/hero.jpg`](./public/hero.jpg)
+- [`public/icons/checkout.png`](./public/icons/checkout.png)
+- [`public/icons/empty_cart.svg`](./public/icons/empty_cart.svg)
+- [`public/icons/excl.png`](./public/icons/excl.png)
+- [`public/icons/next.svg`](./public/icons/next.svg)
+- [`public/icons/notavail.png`](./public/icons/notavail.png)
+- [`public/icons/pay_sbp.svg`](./public/icons/pay_sbp.svg)
+- [`public/icons/trash.svg`](./public/icons/trash.svg)
+- [`public/icons/yes.png`](./public/icons/yes.png)
+- [`public/ozonShop/ozon-logo.png`](./public/ozonShop/ozon-logo.png)
+- [`public/ozonShop/ozon-shop.png`](./public/ozonShop/ozon-shop.png)
+- [`public/ozonShop/ozon-square-logo.png`](./public/ozonShop/ozon-square-logo.png)
+- [`public/pdf/agreement_pd.pdf`](./public/pdf/agreement_pd.pdf)
+- [`public/pdf/policy.pdf`](./public/pdf/policy.pdf)
+- [`public/pdf/public_offer.pdf`](./public/pdf/public_offer.pdf)
+- [`public/products/bogatyr.webp`](./public/products/bogatyr.webp)
+- [`public/products/bogatyr_bulb.webp`](./public/products/bogatyr_bulb.webp)
+- [`public/products/bogatyr_odnozubok.webp`](./public/products/bogatyr_odnozubok.webp)
+- [`public/products/bogatyr_zubok.webp`](./public/products/bogatyr_zubok.webp)
+- [`public/products/cebrune_seeds.webp`](./public/products/cebrune_seeds.webp)
+- [`public/products/hercules.webp`](./public/products/hercules.webp)
+- [`public/products/hercules_medium.webp`](./public/products/hercules_medium.webp)
+- [`public/products/komarov.webp`](./public/products/komarov.webp)
+- [`public/products/komarov_bulb.webp`](./public/products/komarov_bulb.webp)
+- [`public/products/komarov_odnozubok.webp`](./public/products/komarov_odnozubok.webp)
+- [`public/products/kwochka.webp`](./public/products/kwochka.webp)
+- [`public/products/kwochka2.webp`](./public/products/kwochka2.webp)
+- [`public/products/lyubasha.webp`](./public/products/lyubasha.webp)
+- [`public/products/lyubasha_bulb.webp`](./public/products/lyubasha_bulb.webp)
+- [`public/products/lyubasha_odnozubok.webp`](./public/products/lyubasha_odnozubok.webp)
+- [`public/products/lyubasha_zubok.webp`](./public/products/lyubasha_zubok.webp)
+- [`public/products/lyubasha_zubok2.webp`](./public/products/lyubasha_zubok2.webp)
+- [`public/products/podmosk_bulb.webp`](./public/products/podmosk_bulb.webp)
+- [`public/products/redbaron.webp`](./public/products/redbaron.webp)
+- [`public/products/redbaron_small.webp`](./public/products/redbaron_small.webp)
+- [`public/products/shadeyka.webp`](./public/products/shadeyka.webp)
+- [`public/products/shadeyka_bulb.webp`](./public/products/shadeyka_bulb.webp)
+- [`public/products/shadeyka_odnozubok.webp`](./public/products/shadeyka_odnozubok.webp)
+- [`public/products/sorokozubka.webp`](./public/products/sorokozubka.webp)
+- [`public/products/whiteQ.webp`](./public/products/whiteQ.webp)
+- [`public/products/zolotinka.webp`](./public/products/zolotinka.webp)
+- [`public/products/zubok.webp`](./public/products/zubok.webp)
+- [`public/recommendedProducts/heart-icon.svg`](./public/recommendedProducts/heart-icon.svg)
+- [`public/recommendedProducts/rec1.webp`](./public/recommendedProducts/rec1.webp)
+- [`public/recommendedProducts/rec2.webp`](./public/recommendedProducts/rec2.webp)
+- [`public/recommendedProducts/rec3.webp`](./public/recommendedProducts/rec3.webp)
+- [`public/recommendedProducts/rec4.webp`](./public/recommendedProducts/rec4.webp)
+- [`public/recommendedProducts/rec5.webp`](./public/recommendedProducts/rec5.webp)
+- [`public/recommendedProducts/rec6.webp`](./public/recommendedProducts/rec6.webp)
+- [`public/recommendedProducts/rec7.webp`](./public/recommendedProducts/rec7.webp)
+- [`public/recommendedProducts/rec8.webp`](./public/recommendedProducts/rec8.webp)
+- [`public/recommendedProducts/rec9.webp`](./public/recommendedProducts/rec9.webp)
+- [`public/vercel.svg`](./public/vercel.svg)
+- [`public/window.svg`](./public/window.svg)
+## Functions, Components, Exports, and Types
+
+- [`app/(components)/VKSection/VKSection.tsx`](./app/(components)/VKSection/VKSection.tsx): `VKSection`
+- [`app/(components)/advantagesSection/AdvantagesSection.tsx`](./app/(components)/advantagesSection/AdvantagesSection.tsx): `AdvantagesSection`
+- [`app/(components)/bookingSection/BookingSection.tsx`](./app/(components)/bookingSection/BookingSection.tsx): `BookingSection`
+- [`app/(components)/contacts/ContactForm.tsx`](./app/(components)/contacts/ContactForm.tsx): `ContactForm`
+- [`app/(components)/contacts/Contacts.tsx`](./app/(components)/contacts/Contacts.tsx): `Contacts`
+- [`app/(components)/cropsSection/CropsCards.tsx`](./app/(components)/cropsSection/CropsCards.tsx): `CropsCards`
+- [`app/(components)/cropsSection/CropsSection.tsx`](./app/(components)/cropsSection/CropsSection.tsx): `CropsSection`
+- [`app/(components)/deliverySection/DeliverySection.tsx`](./app/(components)/deliverySection/DeliverySection.tsx): `DeliverySection`
+- [`app/(components)/heroSection/HeroSection.tsx`](./app/(components)/heroSection/HeroSection.tsx): `HeroSection`
+- [`app/(components)/mainPageCardsSection/MainPageCardsSection.tsx`](./app/(components)/mainPageCardsSection/MainPageCardsSection.tsx): `RandomProductsList`, `MainPageCardsSection`
+- [`app/(components)/ourOzonShop/OurOzonShop.tsx`](./app/(components)/ourOzonShop/OurOzonShop.tsx): `OurOzonShop`
+- [`app/(seedDB)/inventory-seed/route.ts`](./app/(seedDB)/inventory-seed/route.ts): `getAuthorizedUser`, `createInventoryTable`, `GET`
+- [`app/(seedDB)/migrate/route.ts`](./app/(seedDB)/migrate/route.ts): `GET`
+- [`app/(seedDB)/orders-seed/route.ts`](./app/(seedDB)/orders-seed/route.ts): `getAuthorizedUser`, `seedOrdersAndItems`, `GET`
+- [`app/(seedDB)/ordersDBMigrations/route.ts`](./app/(seedDB)/ordersDBMigrations/route.ts): `getAuthorizedUser`, `GET`
+- [`app/(seedDB)/products-seed/route.ts`](./app/(seedDB)/products-seed/route.ts): `getAuthorizedUser`, `seedProducts`, `seedProducts_1`, `seedProductsArray`, `GET`
+- [`app/(seedDB)/test-route/route.ts`](./app/(seedDB)/test-route/route.ts): `GET`, `POST`
+- [`app/(seedDB)/users-seed/route.ts`](./app/(seedDB)/users-seed/route.ts): `getAuthorizedUser`, `syncUsersTableStructure`, `seedClientProfiles`, `seedStaffProfiles`, `seedPersonalDataAConsents`, `GET`
+- [`app/@modal/(.)dashboard/customers/[userId]/edit/page.tsx`](./app/@modal/(.)dashboard/customers/[userId]/edit/page.tsx): `EditCustomerModalPage`
+- [`app/@modal/(.)dashboard/customers/create/page.tsx`](./app/@modal/(.)dashboard/customers/create/page.tsx): `CreateCustomerModalPage`
+- [`app/@modal/(.)dashboard/staff/[userId]/edit/page.tsx`](./app/@modal/(.)dashboard/staff/[userId]/edit/page.tsx): `EditStaffModalPage`
+- [`app/@modal/(.)dashboard/staff/create/page.tsx`](./app/@modal/(.)dashboard/staff/create/page.tsx): `CreateStaffModalPage`
+- [`app/@modal/(.)modal-cart/page.tsx`](./app/@modal/(.)modal-cart/page.tsx): `CartModalPage`
+- [`app/@modal/catalog/page.tsx`](./app/@modal/catalog/page.tsx): `Page`
+- [`app/@modal/default.tsx`](./app/@modal/default.tsx): `Default`
+- [`app/@modal/shopping-cart/page.tsx`](./app/@modal/shopping-cart/page.tsx): `Page`
+- [`app/@modalCheckout/(.)modal-checkout/page.tsx`](./app/@modalCheckout/(.)modal-checkout/page.tsx): `CheckoutModalPage`
+- [`app/@modalCheckout/catalog/page.tsx`](./app/@modalCheckout/catalog/page.tsx): `Page`
+- [`app/@modalCheckout/default.tsx`](./app/@modalCheckout/default.tsx): `Default`
+- [`app/api/admin/orders/[orderId]/cancel/route.ts`](./app/api/admin/orders/[orderId]/cancel/route.ts): `getErrorMessage`, `POST`
+- [`app/api/auth/[...nextauth]/route.ts`](./app/api/auth/[...nextauth]/route.ts): `authOptions`, `GET`, `POST`
+- [`app/api/auth/forgot-password/route.ts`](./app/api/auth/forgot-password/route.ts): `POST`
+- [`app/api/auth/reset-password/route.ts`](./app/api/auth/reset-password/route.ts): `POST`
+- [`app/api/auth/revalidate-email/route.ts`](./app/api/auth/revalidate-email/route.ts): `generateToken`, `POST`
+- [`app/api/auth/signup/route.ts`](./app/api/auth/signup/route.ts): `getRegistrationMeta`, `generateToken`, `POST`
+- [`app/api/auth/verify/route.ts`](./app/api/auth/verify/route.ts): `GET`
+- [`app/api/checkout/create-account/route.ts`](./app/api/checkout/create-account/route.ts): `getRegistrationMeta`, `generatePassword`, `genToken`, `POST`
+- [`app/api/checkout/create-order/route.ts`](./app/api/checkout/create-order/route.ts): `getCookie`, `normalizePhone`, `getErrorMessage`, `getYandexRequestId`, `POST`
+- [`app/api/consent/route.ts`](./app/api/consent/route.ts): `POST`
+- [`app/api/delivery/calculate/route.ts`](./app/api/delivery/calculate/route.ts): `POST`
+- [`app/api/delivery/dimensions/route.ts`](./app/api/delivery/dimensions/route.ts): `POST`
+- [`app/api/delivery/draft/route.ts`](./app/api/delivery/draft/route.ts): `GET`
+- [`app/api/hello/route.ts`](./app/api/hello/route.ts): `GET`
+- [`app/api/order/confirm/route.ts`](./app/api/order/confirm/route.ts): `GET`
+- [`app/api/order/delivery-details/route.ts`](./app/api/order/delivery-details/route.ts): `POST`
+- [`app/api/orders/[orderId]/yandex-info/route.ts`](./app/api/orders/[orderId]/yandex-info/route.ts): `getErrorMessage`, `POST`
+- [`app/api/session/route.ts`](./app/api/session/route.ts): `genToken`, `POST`, `DELETE`
+- [`app/api/session/validate/route.ts`](./app/api/session/validate/route.ts): `isSessionValidationResponse`, `GET`
+- [`app/booking/page.tsx`](./app/booking/page.tsx): `Booking`
+- [`app/catalog/[title]/[wideCard]/error.tsx`](./app/catalog/[title]/[wideCard]/error.tsx): `ProductsError`
+- [`app/catalog/[title]/[wideCard]/loading.tsx`](./app/catalog/[title]/[wideCard]/loading.tsx): `ProductsLoading`
+- [`app/catalog/[title]/[wideCard]/page.tsx`](./app/catalog/[title]/[wideCard]/page.tsx): `WideCardPage`
+- [`app/catalog/[title]/error.tsx`](./app/catalog/[title]/error.tsx): `ProductsError`
+- [`app/catalog/[title]/loading.tsx`](./app/catalog/[title]/loading.tsx): `ProductsLoading`
+- [`app/catalog/[title]/page.tsx`](./app/catalog/[title]/page.tsx): `CatalogCards`
+- [`app/catalog/page.tsx`](./app/catalog/page.tsx): `Catalog`
+- [`app/checkout/page.tsx`](./app/checkout/page.tsx): `CheckoutPage`
+- [`app/crops/[title]/page.tsx`](./app/crops/[title]/page.tsx): `CatalogCardsCrops`
+- [`app/crops/page.tsx`](./app/crops/page.tsx): `CropsPage`
+- [`app/dashboard/(overview)/loading.tsx`](./app/dashboard/(overview)/loading.tsx): `Loading`
+- [`app/dashboard/(overview)/page.tsx`](./app/dashboard/(overview)/page.tsx): `HomeDashboardPage`
+- [`app/dashboard/add-product/(.)success/[sku]/page.tsx`](./app/dashboard/add-product/(.)success/[sku]/page.tsx): `ProductCreatedModal`
+- [`app/dashboard/add-product/LogisticsSection.tsx`](./app/dashboard/add-product/LogisticsSection.tsx): `LogisticsSection`
+- [`app/dashboard/add-product/initialData.ts`](./app/dashboard/add-product/initialData.ts): `initialProductState`
+- [`app/dashboard/add-product/page.tsx`](./app/dashboard/add-product/page.tsx): `AddProductPage`
+- [`app/dashboard/customers/[userId]/edit/page.tsx`](./app/dashboard/customers/[userId]/edit/page.tsx): `EditCustomerPage`
+- [`app/dashboard/customers/create/page.tsx`](./app/dashboard/customers/create/page.tsx): `CreateCustomerPage`
+- [`app/dashboard/customers/loading.tsx`](./app/dashboard/customers/loading.tsx): `ProductsLoading`
+- [`app/dashboard/customers/page.tsx`](./app/dashboard/customers/page.tsx): `CustomersPage`, `CustomerRow`, `CustomerCard`, `CustomerActions`
+- [`app/dashboard/invoices/[id]/edit/page.tsx`](./app/dashboard/invoices/[id]/edit/page.tsx): `Page`
+- [`app/dashboard/invoices/create/page.tsx`](./app/dashboard/invoices/create/page.tsx): `Page`
+- [`app/dashboard/invoices/page.tsx`](./app/dashboard/invoices/page.tsx): `Page`
+- [`app/dashboard/layout.tsx`](./app/dashboard/layout.tsx): `Layout`
+- [`app/dashboard/orders/OrderActions.tsx`](./app/dashboard/orders/OrderActions.tsx): `OrderActions`
+- [`app/dashboard/orders/OrdersTable.tsx`](./app/dashboard/orders/OrdersTable.tsx): `OrdersTable`
+- [`app/dashboard/orders/loading.tsx`](./app/dashboard/orders/loading.tsx): `ProductsLoading`
+- [`app/dashboard/orders/page.tsx`](./app/dashboard/orders/page.tsx): `OrdersPage`
+- [`app/dashboard/product-cards/(.)delete/[id]/page.tsx`](./app/dashboard/product-cards/(.)delete/[id]/page.tsx): `DeleteProductModal`
+- [`app/dashboard/product-cards/(.)stock/[sku]/inventory-stock-modal.tsx`](./app/dashboard/product-cards/(.)stock/[sku]/inventory-stock-modal.tsx): `InventoryStockModal`
+- [`app/dashboard/product-cards/(.)stock/[sku]/page.tsx`](./app/dashboard/product-cards/(.)stock/[sku]/page.tsx): `InventoryStockPage`
+- [`app/dashboard/product-cards/page.tsx`](./app/dashboard/product-cards/page.tsx): `ProductsPage`
+- [`app/dashboard/products/[id]/edit/(.)success/[sku]/page.tsx`](./app/dashboard/products/[id]/edit/(.)success/[sku]/page.tsx): `ProductUpdatedModal`
+- [`app/dashboard/products/[id]/edit/ArrayFields.tsx`](./app/dashboard/products/[id]/edit/ArrayFields.tsx): `ArrayFields`
+- [`app/dashboard/products/[id]/edit/EditLogisticsSection.tsx`](./app/dashboard/products/[id]/edit/EditLogisticsSection.tsx): `EditLogisticsSection`
+- [`app/dashboard/products/[id]/edit/MainFields.tsx`](./app/dashboard/products/[id]/edit/MainFields.tsx): `MainFields`
+- [`app/dashboard/products/[id]/edit/SKUFields.tsx`](./app/dashboard/products/[id]/edit/SKUFields.tsx): `SkuFields`
+- [`app/dashboard/products/[id]/edit/TextFields.tsx`](./app/dashboard/products/[id]/edit/TextFields.tsx): `TextFields`
+- [`app/dashboard/products/[id]/edit/edit-form.tsx`](./app/dashboard/products/[id]/edit/edit-form.tsx): `EditProductForm`
+- [`app/dashboard/products/[id]/edit/page.tsx`](./app/dashboard/products/[id]/edit/page.tsx): `EditProductPage`
+- [`app/dashboard/products/[id]/edit/types.ts`](./app/dashboard/products/[id]/edit/types.ts): `ProductData`
+- [`app/dashboard/staff/[userId]/edit/page.tsx`](./app/dashboard/staff/[userId]/edit/page.tsx): `EditStaffPage`
+- [`app/dashboard/staff/create/page.tsx`](./app/dashboard/staff/create/page.tsx): `CreateStaffPage`
+- [`app/dashboard/staff/loading.tsx`](./app/dashboard/staff/loading.tsx): `ProductsLoading`
+- [`app/dashboard/staff/page.tsx`](./app/dashboard/staff/page.tsx): `StaffPage`, `StaffForm`, `StaffRow`, `StaffCard`, `StaffActions`
+- [`app/error.tsx`](./app/error.tsx): `ErrorPage`
+- [`app/forbidden/page.tsx`](./app/forbidden/page.tsx): `Forbidden`
+- [`app/hello-loading/error.tsx`](./app/hello-loading/error.tsx): `ProductsError`
+- [`app/hello-loading/loading.tsx`](./app/hello-loading/loading.tsx): `ProductsLoading`
+- [`app/hello-loading/page.tsx`](./app/hello-loading/page.tsx): `ProductsList`, `ProductsPage`
+- [`app/hello-skel/error.tsx`](./app/hello-skel/error.tsx): `ProductsError`
+- [`app/hello-skel/page.tsx`](./app/hello-skel/page.tsx): `ProductsSkeleton`, `ProductsList`, `ProductsPage`
+- [`app/layout.tsx`](./app/layout.tsx): `metadata`, `RootLayout`
+- [`app/lib/actions.ts`](./app/lib/actions.ts): `State`, `createInvoice`, `updateInvoice`, `deleteInvoice`, `getDataForCatalogPage`, `getDataForCropPage`, `getProductCard`, `getRandomProducts`, `createNewCart`, `getCart`, `addToCart`, `updateQuantity`, `removeFromCart`, `getRecommendedProducts`, `getInitialValueFromCookies`, `resetCookies`
+- [`app/lib/adminAuth.ts`](./app/lib/adminAuth.ts): `isAuthorizedAdminSession`
+- [`app/lib/checkoutActions.ts`](./app/lib/checkoutActions.ts): `updateCheckoutInfo`, `getCheckoutInfo`, `getCheckoutPrice`
+- [`app/lib/checkoutCustomerToken.ts`](./app/lib/checkoutCustomerToken.ts): `CHECKOUT_CUSTOMER_COOKIE`, `getSigningSecret`, `createCheckoutCustomerToken`, `verifyCheckoutCustomerToken`, `checkoutCustomerCookieOptions`
+- [`app/lib/customerModalUtils.ts`](./app/lib/customerModalUtils.ts): `customerProfileSchema`, `ProfileFormData`, `formatPhone`
+- [`app/lib/data.ts`](./app/lib/data.ts): `fetchRevenue`, `fetchLatestInvoices`, `fetchCardData`, `fetchFilteredInvoices`, `fetchInvoicesPages`, `fetchInvoiceById`, `fetchCustomers`, `fetchFilteredCustomers`
+- [`app/lib/dbActions/inventoryDBActions.ts`](./app/lib/dbActions/inventoryDBActions.ts): `updateProductStockStatus`, `saveInventoryStock`, `createInventoryStock`, `getInventoryStock`, `getInventoryStocks`, `updateInventoryQuantity`, `deleteInventoryStock`
+- [`app/lib/dbActions/ordersDBActions/orderNumberMigration.ts`](./app/lib/dbActions/ordersDBActions/orderNumberMigration.ts): `migrateOrderNumbers`
+- [`app/lib/dbActions/ordersDBActions/ordersDBActions.ts`](./app/lib/dbActions/ordersDBActions/ordersDBActions.ts): `createOrder`, `fetchFilteredOrders`, `fetchOrderDetailsById`, `updateOrder`, `deleteOrder`
+- [`app/lib/dbActions/ordersDBActions/ordersTypes.ts`](./app/lib/dbActions/ordersDBActions/ordersTypes.ts): `CreateOrderInput`, `UpdateOrderInput`, `AdminOrderListItem`
+- [`app/lib/dbActions/productsDBactions.ts`](./app/lib/dbActions/productsDBactions.ts): `isOneOf`, `isStringArray`, `isNumberArray`, `isProductCard`, `generateUniqueSkuId`, `NewProductInput`, `UpdateProductInput`, `addNewProduct`, `updateProduct`, `ProductRow`, `fetchFilteredProducts`, `fetchProductsByPathName`, `fetchProductsByPathNameTitle`, `fetchProductsByPathAndCropName`, `fetchProductsPages`, `deleteProduct`, `fetchProductByInternalId`, `fetchAllProducts`, `searchProducts`, `fetchRandomProducts`
+- [`app/lib/dbActions/usersDBactions.ts`](./app/lib/dbActions/usersDBactions.ts): `getRegistrationMeta`, `generatePassword`, `genToken`, `getCurrentEmployeeId`, `fetchClientProfiles`, `fetchClientProfile`, `createClientProfile`, `updateClientProfile`, `deleteClientProfile`, `fetchStaffProfiles`, `fetchStaffProfile`, `updateStaffProfile`, `deleteStaffProfile`, `createStaffProfile`
+- [`app/lib/definitions.ts`](./app/lib/definitions.ts): `User`, `Customer`, `Invoice`, `Revenue`, `LatestInvoice`, `LatestInvoiceRaw`, `InvoicesTable`, `CustomersTableType`, `FormattedCustomersTable`, `CustomerField`, `InvoiceForm`, `CardInfo`, `Advantages`, `Delivery`, `CatalogSection`, `CatalogCard`, `ProductCard`, `CropCard`, `CropsSection`, `ShoppingCart`, `CartItem`, `MiniProductCard`, `IDPkgSize`, `checkoutInfo`, `UserRole`, `AuditAction`, `UserEntity`, `ClientProfileEntity`, `ClientProfileDTO`, `ClientProfileRow`, `StaffProfileRow`
+- [`app/lib/email.ts`](./app/lib/email.ts): `sendVerificationEmail`, `sendCredentialsEmail`, `sendOrderDeliveryDetailsEmail`, `sendPasswordResetEmail`
+- [`app/lib/loginActions/loginActions.ts`](./app/lib/loginActions/loginActions.ts): `loginUser`, `signUpUser`, `sendForgotPasswordLink`, `resendVerificationEmail`
+- [`app/lib/nextauth-adapter.ts`](./app/lib/nextauth-adapter.ts): `PostgresAdapter`
+- [`app/lib/redis.ts`](./app/lib/redis.ts): `SESSION_VALIDATION_CACHE_TTL_SECONDS`, `getRedisClient`, `invalidateHomeRandomProductsCache`, `getSessionValidationCacheKey`, `invalidateSessionValidationCache`
+- [`app/lib/shoppingCartActions.ts`](./app/lib/shoppingCartActions.ts): `createCartItem`, `createShoppingCart`, `updateCartItemById`, `updateTotalSumInUI`, `clearShoppingCart`, `deleteAllCartItems`, `deleteItemFromCart`
+- [`app/lib/staffModalUtils.ts`](./app/lib/staffModalUtils.ts): `staffProfileSchema`, `StaffFormData`, `formatPhone`
+- [`app/lib/useCartStore.ts`](./app/lib/useCartStore.ts): `useCartStore`
+- [`app/lib/utils.ts`](./app/lib/utils.ts): `formatCurrency`, `formatDateToLocal`, `generateYAxis`, `generatePagination`
+- [`app/login/error.tsx`](./app/login/error.tsx): `LoginError`
+- [`app/login/loading.tsx`](./app/login/loading.tsx): `LoginLoading`
+- [`app/login/page.tsx`](./app/login/page.tsx): `LoginPage`, `handleSubmit`, `handleSignUp`, `handleForgotPasswordSubmit`, `handleResendEmail`
+- [`app/login/reset-password/page.tsx`](./app/login/reset-password/page.tsx): `ResetPasswordFormContent`, `ResetPasswordPage`
+- [`app/not-found.tsx`](./app/not-found.tsx): `metadata`, `NotFoundPage`
+- [`app/page.tsx`](./app/page.tsx): `Home`
+- [`app/search/loading.tsx`](./app/search/loading.tsx): `SearchLoading`
+- [`app/search/page.tsx`](./app/search/page.tsx): `SearchPage`
+- [`app/shopping-cart/page.tsx`](./app/shopping-cart/page.tsx): `ShoppingCartPage`
+- [`app/test/page.tsx`](./app/test/page.tsx): `CheckoutPage`
+- [`app/ui/Button.tsx`](./app/ui/Button.tsx): `Button`
+- [`app/ui/Heading.tsx`](./app/ui/Heading.tsx): `Heading`
+- [`app/ui/IconButton.tsx`](./app/ui/IconButton.tsx): `IconButton`
+- [`app/ui/Pricing.tsx`](./app/ui/Pricing.tsx): `Pricing`
+- [`app/ui/Tag.tsx`](./app/ui/Tag.tsx): `Tag`
+- [`app/ui/TagList.tsx`](./app/ui/TagList.tsx): `TagList`
+- [`app/ui/button-login.tsx`](./app/ui/button-login.tsx): `Button`
+- [`app/ui/checkout/CheckoutComponent.tsx`](./app/ui/checkout/CheckoutComponent.tsx): `CheckoutComponent`
+- [`app/ui/checkout/CheckoutForm.tsx`](./app/ui/checkout/CheckoutForm.tsx): `CheckoutForm`
+- [`app/ui/checkout/CheckoutFormNew.tsx`](./app/ui/checkout/CheckoutFormNew.tsx): `CheckoutForm`
+- [`app/ui/checkout/CheckoutModal.tsx`](./app/ui/checkout/CheckoutModal.tsx): `CheckoutModal`
+- [`app/ui/checkout/CheckoutNotification.tsx`](./app/ui/checkout/CheckoutNotification.tsx): `CheckoutNotification`
+- [`app/ui/checkout/CheckoutTotal.tsx`](./app/ui/checkout/CheckoutTotal.tsx): `CheckoutTotal`
+- [`app/ui/checkout/PaymentSelector.tsx`](./app/ui/checkout/PaymentSelector.tsx): `PaymentOptions`
+- [`app/ui/checkout/ShoppingCartComponent.tsx`](./app/ui/checkout/ShoppingCartComponent.tsx): `ShoppingCartComponent`
+- [`app/ui/checkout/ShoppingCartLineCheckout.tsx`](./app/ui/checkout/ShoppingCartLineCheckout.tsx): `ShoppingCartLineCheckout`
+- [`app/ui/checkout/checkoutFormSteps/DeliveryStep.tsx`](./app/ui/checkout/checkoutFormSteps/DeliveryStep.tsx): `DeliveryStep`
+- [`app/ui/checkout/checkoutFormSteps/HoneypotImput.tsx`](./app/ui/checkout/checkoutFormSteps/HoneypotImput.tsx): `HoneypotInput`
+- [`app/ui/checkout/checkoutFormSteps/PaymentStep.tsx`](./app/ui/checkout/checkoutFormSteps/PaymentStep.tsx): `PaymentStep`
+- [`app/ui/checkout/checkoutFormSteps/ReceiverStep.tsx`](./app/ui/checkout/checkoutFormSteps/ReceiverStep.tsx): `ReceiverStep`
+- [`app/ui/counter/Counter.tsx`](./app/ui/counter/Counter.tsx): `ButtonCounter`
+- [`app/ui/dashboard/CustomerModal.tsx`](./app/ui/dashboard/CustomerModal.tsx): `CustomerModal`
+- [`app/ui/dashboard/CustomerProfileForm.tsx`](./app/ui/dashboard/CustomerProfileForm.tsx): `formActionHandler`, `CustomerProfileForm`
+- [`app/ui/dashboard/DeleteButton.tsx`](./app/ui/dashboard/DeleteButton.tsx): `DeleteCustomerButton`
+- [`app/ui/dashboard/ErrorOverlay.tsx`](./app/ui/dashboard/ErrorOverlay.tsx): `ErrorOverlay`
+- [`app/ui/dashboard/ModalCancelButton.tsx`](./app/ui/dashboard/ModalCancelButton.tsx): `ModalCancelButton`
+- [`app/ui/dashboard/StaffProfileForm.tsx`](./app/ui/dashboard/StaffProfileForm.tsx): `formActionHandler`, `StaffProfileForm`
+- [`app/ui/dashboard/StatusOverlay.tsx`](./app/ui/dashboard/StatusOverlay.tsx): `StatusOverlay`
+- [`app/ui/dashboard/cards.tsx`](./app/ui/dashboard/cards.tsx): `CardWrapper`, `Card`
+- [`app/ui/dashboard/latest-invoices.tsx`](./app/ui/dashboard/latest-invoices.tsx): `LatestInvoices`
+- [`app/ui/dashboard/nav-links.tsx`](./app/ui/dashboard/nav-links.tsx): `NavLinks`
+- [`app/ui/dashboard/revenue-chart.tsx`](./app/ui/dashboard/revenue-chart.tsx): `RevenueChart`
+- [`app/ui/dashboard/sidenav.tsx`](./app/ui/dashboard/sidenav.tsx): `SideNav`
+- [`app/ui/fonts.ts`](./app/ui/fonts.ts): `inter`, `lusitana`, `manrope`
+- [`app/ui/footer/Footer.tsx`](./app/ui/footer/Footer.tsx): `Footer`
+- [`app/ui/gp-logo.tsx`](./app/ui/gp-logo.tsx): `GreenPatoLogo`
+- [`app/ui/header/cartBadge.tsx`](./app/ui/header/cartBadge.tsx): `CartBadge`
+- [`app/ui/header/header-bottom-links.tsx`](./app/ui/header/header-bottom-links.tsx): `BottomHeaderLinks`
+- [`app/ui/header/header-top-liks.tsx`](./app/ui/header/header-top-liks.tsx): `TopHeaderLinks`
+- [`app/ui/header/header.tsx`](./app/ui/header/header.tsx): `Header`, `HeaderContent`
+- [`app/ui/header/mobile-menu.tsx`](./app/ui/header/mobile-menu.tsx): `MobileMenu`
+- [`app/ui/invoices/breadcrumbs.tsx`](./app/ui/invoices/breadcrumbs.tsx): `Breadcrumbs`
+- [`app/ui/invoices/buttons.tsx`](./app/ui/invoices/buttons.tsx): `CreateInvoice`, `UpdateInvoice`, `DeleteInvoice`
+- [`app/ui/invoices/create-form.tsx`](./app/ui/invoices/create-form.tsx): `Form`
+- [`app/ui/invoices/edit-form.tsx`](./app/ui/invoices/edit-form.tsx): `EditInvoiceForm`
+- [`app/ui/invoices/pagination.tsx`](./app/ui/invoices/pagination.tsx): `Pagination`, `PaginationNumber`, `PaginationArrow`
+- [`app/ui/invoices/status.tsx`](./app/ui/invoices/status.tsx): `InvoiceStatus`
+- [`app/ui/invoices/table.tsx`](./app/ui/invoices/table.tsx): `InvoicesTable`
+- [`app/ui/login-form.tsx`](./app/ui/login-form.tsx): `LoginForm`
+- [`app/ui/orders/YandexRequestInfo.tsx`](./app/ui/orders/YandexRequestInfo.tsx): `getStatusFromValue`, `getStatusEntry`, `getDeliveryStatus`, `YandexRequestInfo`
+- [`app/ui/productCard/AdditionalInfoProduct.tsx`](./app/ui/productCard/AdditionalInfoProduct.tsx): `AdditionalInfoProduct`
+- [`app/ui/productCard/PackageSelector.tsx`](./app/ui/productCard/PackageSelector.tsx): `PackageSelectorWithUrl`
+- [`app/ui/productCard/ProductCard.tsx`](./app/ui/productCard/ProductCard.tsx): `ProductCard`
+- [`app/ui/productCard/ProductDetails.tsx`](./app/ui/productCard/ProductDetails.tsx): `ProductDetails`
+- [`app/ui/productCard/ProductImage.tsx`](./app/ui/productCard/ProductImage.tsx): `ProductImage`
+- [`app/ui/productCard/status.tsx`](./app/ui/productCard/status.tsx): `OnStock`
+- [`app/ui/recommendedProducts/MiniProductCardComponent.tsx`](./app/ui/recommendedProducts/MiniProductCardComponent.tsx): `MiniProductCardComponent`
+- [`app/ui/recommendedProducts/RecommendedProducts.tsx`](./app/ui/recommendedProducts/RecommendedProducts.tsx): `RecommendedProducts`
+- [`app/ui/search.tsx`](./app/ui/search.tsx): `Search`, `clearSearch`
+- [`app/ui/shoppingCart/ShoppingCartComponent.tsx`](./app/ui/shoppingCart/ShoppingCartComponent.tsx): `ShoppingCartComponent`
+- [`app/ui/shoppingCart/ShoppingCartLine.tsx`](./app/ui/shoppingCart/ShoppingCartLine.tsx): `ShoppingCartLine`
+- [`app/ui/shoppingCart/cartEmpty.tsx`](./app/ui/shoppingCart/cartEmpty.tsx): `CartEmpty`
+- [`app/ui/shoppingCart/cartModal.tsx`](./app/ui/shoppingCart/cartModal.tsx): `CartModal`
+- [`app/ui/shoppingCart/cartNotification.tsx`](./app/ui/shoppingCart/cartNotification.tsx): `CartNotification`
+- [`app/ui/shoppingCart/caseNumber.tsx`](./app/ui/shoppingCart/caseNumber.tsx): `CaseNumber`
+- [`app/ui/shoppingCart/priceComponent.tsx`](./app/ui/shoppingCart/priceComponent.tsx): `PriceComponent`
+- [`app/ui/skeletons.tsx`](./app/ui/skeletons.tsx): `CardSkeleton`, `CardsSkeleton`, `RevenueChartSkeleton`, `InvoiceSkeleton`, `LatestInvoicesSkeleton`, `DashboardSkeleton`, `TableRowSkeleton`, `InvoicesMobileSkeleton`, `InvoicesTableSkeleton`
+- [`app/ui/user-dashboard/user-nav-links.tsx`](./app/ui/user-dashboard/user-nav-links.tsx): `NavLinks`
+- [`app/ui/user-dashboard/user-sidenav.tsx`](./app/ui/user-dashboard/user-sidenav.tsx): `SideNav`
+- [`app/ui/yandexDelivery/YandexDelivery.tsx`](./app/ui/yandexDelivery/YandexDelivery.tsx): `BoxDimensions`, `VirtualDimensions`, `calculateSmart3DBox`, `DeliveryWidget`
+- [`app/user-dashboard/DashBoardForm.tsx`](./app/user-dashboard/DashBoardForm.tsx): `DashboardForm`
+- [`app/user-dashboard/layout.tsx`](./app/user-dashboard/layout.tsx): `Layout`
+- [`app/user-dashboard/loading.tsx`](./app/user-dashboard/loading.tsx): `Loading`
+- [`app/user-dashboard/page.tsx`](./app/user-dashboard/page.tsx): `metadata`, `DashboardPage`
+- [`app/user-dashboard/user-orders/page.tsx`](./app/user-dashboard/user-orders/page.tsx): `getOffers`, `getYandexRequestId`, `getYandexRequestInfo`, `getItems`, `UserOrdersPage`
+- [`app/verify/page.tsx`](./app/verify/page.tsx): `VerifyPage`
+- [`app/yandexDeliveryWidget/page.tsx`](./app/yandexDeliveryWidget/page.tsx): `DeliveryWidget`
+- [`proxy.ts`](./proxy.ts): `proxy`, `config`
+
+## Main Route Areas
+
+- `app/@modal/(.)dashboard/customers`
+- `app/@modal/(.)dashboard/staff`
+- `app/@modal/(.)modal-cart/page.tsx`
+- `app/@modal/catalog/page.tsx`
+- `app/@modal/shopping-cart/page.tsx`
+- `app/@modalCheckout/(.)modal-checkout/page.tsx`
+- `app/@modalCheckout/catalog/page.tsx`
+- `app/booking/page.tsx`
+- `app/catalog/[title]/[wideCard]`
+- `app/catalog/[title]/page.tsx`
+- `app/catalog/page.tsx`
+- `app/checkout/page.tsx`
+- `app/crops/[title]/page.tsx`
+- `app/crops/page.tsx`
+- `app/dashboard/(overview)/page.tsx`
+- `app/dashboard/add-product/(.)success`
+- `app/dashboard/add-product/page.tsx`
+- `app/dashboard/customers/[userId]`
+- `app/dashboard/customers/create`
+- `app/dashboard/customers/page.tsx`
+- `app/dashboard/invoices/[id]`
+- `app/dashboard/invoices/create`
+- `app/dashboard/invoices/page.tsx`
+- `app/dashboard/orders/page.tsx`
+- `app/dashboard/product-cards/(.)delete`
+- `app/dashboard/product-cards/(.)stock`
+- `app/dashboard/product-cards/page.tsx`
+- `app/dashboard/products/[id]`
+- `app/dashboard/staff/[userId]`
+- `app/dashboard/staff/create`
+- `app/dashboard/staff/page.tsx`
+- `app/forbidden/page.tsx`
+- `app/hello-loading/page.tsx`
+- `app/hello-skel/page.tsx`
+- `app/login/page.tsx`
+- `app/login/reset-password/page.tsx`
+- `app/page.tsx`
+- `app/search/page.tsx`
+- `app/shopping-cart/page.tsx`
+- `app/test/page.tsx`
+- `app/user-dashboard/page.tsx`
+- `app/user-dashboard/user-orders/page.tsx`
+- `app/verify/page.tsx`
+- `app/yandexDeliveryWidget/page.tsx`
