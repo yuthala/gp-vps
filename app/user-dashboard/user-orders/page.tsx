@@ -237,7 +237,7 @@ export default async function UserOrdersPage() {
               <article key={order.order_id} className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h2 className="text-lg font-bold">Заказ №{order.order_number}</h2>
+                    <h3 className="text-lg font-bold">Заказ №{order.order_number}</h3>
                     <p className="text-sm text-gray-500">
                       {new Date(order.created_at).toLocaleString('ru-RU')}
                     </p>
@@ -268,7 +268,7 @@ export default async function UserOrdersPage() {
                   <p className="mt-2 text-right text-base font-bold">Итого: {order.total_price.toFixed(2)} ₽</p>
                 </div>
 
-                {offers.length > 0 && (
+                {/* {offers.length > 0 && (
                   <div className="mt-4 rounded-lg bg-gray-50 p-3 text-sm">
                     <p className="font-semibold">
                       {yandexRequestId
@@ -284,13 +284,15 @@ export default async function UserOrdersPage() {
                       ))}
                     </ul>
                   </div>
-                )}
+                )} */}
                 {yandexRequestId ? (
                   <YandexRequestInfo
                     orderId={order.order_id}
                     requestId={yandexRequestId}
                     initialInfo={yandexRequestInfo}
                     cancellationStatus={order.yandex_cancellation_status}
+                    autoRefreshOnMount
+                    showRequestId={false}
                   />
                 ) : (
                   <p className="mt-4 text-sm text-gray-600">

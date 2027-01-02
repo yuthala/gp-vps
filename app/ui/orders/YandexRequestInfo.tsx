@@ -1,12 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+const pendingInfoRequests = new Map<string, Promise<unknown>>();
 
 interface YandexRequestInfoProps {
   orderId: string;
   requestId: string;
   initialInfo?: unknown;
   cancellationStatus?: string | null;
+  autoRefreshOnMount?: boolean;
+  showRequestId?: boolean;
   className?: string;
 }
 
@@ -83,15 +87,52 @@ function getDeliveryStatus(value: unknown): DeliveryStatus | null {
   return null;
 }
 
+function requestYandexInfo(orderId: string): Promise<unknown> {
+  const pendingRequest = pendingInfoRequests.get(orderId);
+  if (pendingRequest) return pendingRequest;
+
+  const request = (async () => {
+    const response = await fetch(`/api/orders/${encodeURIComponent(orderId)}/yandex-info`, {
+      method: 'POST',
+    });
+    const body: unknown = await response.json().catch(() => null);
+    if (!response.ok) {
+      const message =
+        typeof body === 'object' &&
+        body !== null &&
+        'error' in body &&
+        typeof body.error === 'string'
+          ? body.error
+          : 'Не удалось получить данные Яндекс.Доставки.';
+      throw new Error(message);
+    }
+    if (typeof body !== 'object' || body === null || !('info' in body)) {
+      throw new Error('Сервер вернул некорректный ответ.');
+    }
+    return body.info;
+  })();
+
+  pendingInfoRequests.set(orderId, request);
+  const clearRequest = () => {
+    if (pendingInfoRequests.get(orderId) === request) {
+      pendingInfoRequests.delete(orderId);
+    }
+  };
+  void request.then(clearRequest, clearRequest);
+  return request;
+}
+
 export default function YandexRequestInfo({
   orderId,
   requestId,
   initialInfo,
   cancellationStatus,
+  autoRefreshOnMount = false,
+  showRequestId = true,
   className,
 }: YandexRequestInfoProps) {
   const [info, setInfo] = useState<unknown>(initialInfo ?? null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(autoRefreshOnMount);
   const [error, setError] = useState<string | null>(null);
   const yandexStatus = getDeliveryStatus(info);
   const yandexStatusCode = yandexStatus?.code.toUpperCase() ?? '';
@@ -109,25 +150,7 @@ export default function YandexRequestInfo({
     setIsLoading(true);
     setError(null);
     try {
-      const response = await fetch(`/api/orders/${encodeURIComponent(orderId)}/yandex-info`, {
-        method: 'POST',
-      });
-      const body: unknown = await response.json().catch(() => null);
-      if (!response.ok) {
-        const message =
-          typeof body === 'object' &&
-          body !== null &&
-          'error' in body &&
-          typeof body.error === 'string'
-            ? body.error
-            : 'Не удалось получить данные Яндекс.Доставки.';
-        throw new Error(message);
-      }
-      if (typeof body !== 'object' || body === null || !('info' in body)) {
-        throw new Error('Сервер вернул некорректный ответ.');
-      }
-
-      setInfo(body.info);
+      setInfo(await requestYandexInfo(orderId));
     } catch (requestError) {
       setError(
         requestError instanceof Error
@@ -138,6 +161,32 @@ export default function YandexRequestInfo({
       setIsLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (!autoRefreshOnMount) return;
+
+    let active = true;
+    requestYandexInfo(orderId)
+      .then((latestInfo) => {
+        if (active) setInfo(latestInfo);
+      })
+      .catch((requestError: unknown) => {
+        if (active) {
+          setError(
+            requestError instanceof Error
+              ? requestError.message
+              : 'Не удалось получить данные Яндекс.Доставки.'
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [autoRefreshOnMount, orderId]);
 
   return (
     <div className={className ?? 'mt-4'}>
@@ -164,7 +213,9 @@ export default function YandexRequestInfo({
           {yandexStatus.description}
         </p>
       )}
-      <p className="mt-1 break-all text-xs text-gray-500">ID заявки Яндекс: {requestId}</p>
+      {showRequestId && (
+        <p className="mt-1 break-all text-xs text-gray-500">ID заявки Яндекс: {requestId}</p>
+      )}
       {error && <p className="mt-2 text-sm text-red-600" role="alert">{error}</p>}
     </div>
   );
