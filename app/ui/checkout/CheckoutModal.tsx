@@ -7,7 +7,7 @@ export default function CheckoutModal({ children }: { children: ReactNode }) {
 	const router = useRouter();
 
 	const handleClose = () => {
-		router.push('/');
+		router.back(); // Закрывает модальное окно, возвращаясь к предыдущему маршруту
 	};
 
 	return (

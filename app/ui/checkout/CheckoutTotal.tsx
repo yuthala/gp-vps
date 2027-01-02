@@ -1,23 +1,27 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { useState, useEffect, useMemo } from 'react';
 import type { CartItem } from '@/app/lib/definitions';
+import { clearShoppingCart } from '@/app/lib/shoppingCartActions';
 import { useCartStore } from '../../lib/useCartStore';
 import Button from '../Button';
 import Link from 'next/link';
+import { getCheckoutInfo } from '../../lib/checkoutActions';
 
 interface CheckoutTotalProps {
-  isSubmittingOrder: boolean;
-  orderNumber: string | null;
-  mockPaymentEnabled: boolean;
+  isCheckoutReady: boolean;
 }
 
-export default function CheckoutTotal() {
+export default function CheckoutTotal({ isCheckoutReady }: CheckoutTotalProps) {
   const router = useRouter();
   const deliveryPrice = useCartStore((state) => state.deliveryPrice);
   const setDeliveryPrice = useCartStore((state) => state.setDeliveryPrice);
+  const clearCookies = useCartStore((state) => state.clearData);
 
   const [shoppingCart, setShoppingCart] = useState<{ cartItems: CartItem[] }>({ cartItems: [] });
+  const [deliveryRequestMessage, setDeliveryRequestMessage] = useState<string | null>(null);
+  const [isSendingDeliveryRequest, setIsSendingDeliveryRequest] = useState(false);
 
   useEffect(() => {
     const cartData = localStorage.getItem('cartKey');
@@ -33,11 +37,13 @@ export default function CheckoutTotal() {
     };
   }, [setDeliveryPrice]);
 
-  const visibleCartItems = orderNumber === null ? shoppingCart.cartItems : [];
-  const cartTotal = visibleCartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const cartTotal = useMemo(
+    () => shoppingCart.cartItems.reduce((sum, item) => sum + item.price * item.qty, 0),
+    [shoppingCart.cartItems]
+  );
 
   const totalSum = cartTotal + deliveryPrice;
-  const canCheckout = deliveryPrice !== 0;
+  const canCheckout = isCheckoutReady && deliveryPrice !== 0;
 
   const sendDeliveryDetails = async () => {
     if (isSendingDeliveryRequest) return false;
@@ -103,20 +109,18 @@ export default function CheckoutTotal() {
           <p className='text-right pt-8 md:pt-12 pb-8 text-green-600 text-2xl md:text-3xl font-extrabold'>{totalSum} р.</p>
         </div>
 
-        {orderNumber !== null && (
-          <div className='rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-900' role='status'>
-            Заказ №{orderNumber} создан. Оплата имитирована для тестирования; первый оффер Яндекс.Доставки подтвержден.
+        {deliveryRequestMessage && (
+          <div className='rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-900'>
+            {deliveryRequestMessage}
           </div>
         )}
 
         <Button
           onClick={async () => {
-            if (isSendingDeliveryRequest) return;
+            if (!canCheckout || isSendingDeliveryRequest) return;
 
             const emailSent = await sendDeliveryDetails();
             if (!emailSent) return;
-
-            if (!canCheckout) return;
 
             try {
               router.push('/modal-checkout', { scroll: false });
@@ -130,16 +134,10 @@ export default function CheckoutTotal() {
           color='#064929'
           backgroundColor='#D3D34F'
           borderColor='#064929'
-          className={`uppercase text-xl font-extrabold w-full transition-all duration-200 ${isSendingDeliveryRequest ? 'opacity-50 cursor-not-allowed' : 'hover:opacity-90 hover:shadow-md active:opacity-100'}`}
-          disabled={isSendingDeliveryRequest}
+          className={`uppercase text-xl font-extrabold w-full transition-all duration-200 ${!canCheckout || isSendingDeliveryRequest ? 'opacity-50 cursor-not-allowed' : 'hover:opacity-90 hover:shadow-md active:opacity-100'}`}
+          disabled={!canCheckout || isSendingDeliveryRequest}
         >
-          {!mockPaymentEnabled
-            ? 'ТЕСТОВАЯ ОПЛАТА НЕДОСТУПНА'
-            : isSubmittingOrder
-              ? 'ОФОРМЛЕНИЕ...'
-              : orderNumber !== null
-                ? 'ЗАКАЗ ОФОРМЛЕН'
-                : 'ОФОРМИТЬ ЗАКАЗ'}
+          {isSendingDeliveryRequest ? 'Отправка...' : 'Оформить заказ'}
         </Button>
 
         <div className='pt-4 text-foreground text-sm'>
