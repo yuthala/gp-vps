@@ -1,7 +1,7 @@
 export default function ProductsLoading() {
   return (
     // Добавлен класс z-0, чтобы весь контейнер загрузки находился ниже Header при скролле
-    <div className="w-full min-h-[70vh] flex flex-col items-center justify-center p-6 relative overflow-hidden bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-50 rounded-2xl border border-sky-200/50 shadow-inner z-0">
+    <div className="w-full min-h-[70vh] flex flex-col items-center justify-center p-6 relative overflow-hidden bg-linear-to-b from-sky-100 via-sky-50 to-emerald-50 rounded-2xl border border-sky-200/50 shadow-inner z-0">
       
       {/* НЕБО И ОБЛАКА (Оставляем z-индекс по умолчанию внутри контейнера) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -33,7 +33,7 @@ export default function ProductsLoading() {
       </div>
 
       {/* ЛУГ И ТРАВА (НИЖНЯЯ ЧАСТЬ) */}
-      <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-emerald-600 to-emerald-500 flex items-end justify-center gap-4 px-8 overflow-hidden">
+      <div className="absolute bottom-0 inset-x-0 h-24 bg-linear-to-t from-emerald-600 to-emerald-500 flex items-end justify-center gap-4 px-8 overflow-hidden">
         
         {/* Стилизованные травинки разной высоты и наклона */}
         <div className="w-3 h-16 bg-emerald-400/90 rounded-t-full origin-bottom animate-sway" />

@@ -168,29 +168,52 @@ export async function fetchFilteredOrders(query: string): Promise<AdminOrderList
 }
 
 
+type AdminOrderDetails = {
+  order_id: string;
+  order_number: string;
+  customer_name: string;
+  customer_phone: string;
+  status: string;
+  total_price: number;
+  created_at: Date | string;
+  items: {
+    item_id: string;
+    description: string;
+    quantity: number;
+    price_at_purchase: number;
+  }[];
+};
+
 // Полные детали заказа + весь список его товаров (для карточки заказа)
-export async function fetchOrderDetailsById(orderId: string) {
-  try {
-    const [order] = await sql`SELECT * FROM orders WHERE order_id = ${orderId} LIMIT 1`;
-    if (!order) return null;
+export async function fetchOrderDetailsById(orderId: string): Promise<AdminOrderDetails | null> {
+  const [order] = await sql<Omit<AdminOrderDetails, 'items'>[]>`
+    SELECT
+      order_id,
+      order_number::text AS order_number,
+      customer_name,
+      customer_phone,
+      status,
+      total_price,
+      created_at
+    FROM orders
+    WHERE order_id = ${orderId}
+    LIMIT 1
+  `;
+  if (!order) return null;
 
-    // Вытягиваем товары и сразу джойним информацию из таблицы продуктов (название, сорт), чтобы вывести в UI
-    const items = await sql`
-      SELECT 
-        oi.*, 
-        p.crop_sort, 
-        p.crop_name_eng,
-        p.image_src[1] as main_image
-      FROM order_items oi
-      JOIN products p ON oi.product_id = p.id
-      WHERE oi.order_id = ${orderId};
-    `;
+  const items = await sql<AdminOrderDetails['items']>`
+    SELECT
+      oi.item_id::text AS item_id,
+      COALESCE(p.description, p.crop_name_eng, oi.product_id) AS description,
+      oi.quantity,
+      oi.price_at_purchase
+    FROM order_items oi
+    LEFT JOIN products p ON oi.product_id = p.id
+    WHERE oi.order_id = ${orderId}
+    ORDER BY oi.item_id
+  `;
 
-    return { ...order, items };
-  } catch (error) {
-    console.error('[Ошибка] Не удалось получить детали заказа:', error);
-    return null;
-  }
+  return { ...order, items };
 }
 
 // ==========================================
@@ -220,25 +243,6 @@ export async function updateOrder(input: UpdateOrderInput) {
   } catch (error: any) {
     console.error('[Ошибка] Не удалось обновить заказ:', error);
     return { success: false, error: error.message || 'Ошибка обновления заказа.' };
-  }
-}
-
-// ==========================================
-// 4. DELETE (Полное удаление заказа)
-// ==========================================
-export async function deleteOrder(orderId: string) {
-  try {
-    // Благодаря связи REFERENCES ... ON DELETE CASCADE в БД, 
-    // при удалении заказа из таблицы orders, все его order_items удалятся автоматически!
-    await sql`DELETE FROM orders WHERE order_id = ${orderId}`;
-    
-    console.log(`[Успех] Заказ ${orderId} полностью удален из БД.`);
-    revalidatePath('/dashboard/orders');
-    return { success: true };
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  } catch (error: any) {
-    console.error('[Ошибка] Не удалось удалить заказ:', error);
-    return { success: false, error: error.message || 'Ошибка удаления заказа.' };
   }
 }
 
