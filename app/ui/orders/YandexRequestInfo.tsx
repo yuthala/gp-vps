@@ -11,6 +11,7 @@ interface YandexRequestInfoProps {
   cancellationStatus?: string | null;
   autoRefreshOnMount?: boolean;
   showRequestId?: boolean;
+  onCancellationStatusChange?: (orderId: string, cancelled: boolean) => void;
   className?: string;
 }
 
@@ -87,6 +88,10 @@ function getDeliveryStatus(value: unknown): DeliveryStatus | null {
   return null;
 }
 
+export function isYandexDeliveryCancelled(info: unknown): boolean {
+  return getDeliveryStatus(info)?.code.toUpperCase().includes('CANCEL') ?? false;
+}
+
 function requestYandexInfo(orderId: string): Promise<unknown> {
   const pendingRequest = pendingInfoRequests.get(orderId);
   if (pendingRequest) return pendingRequest;
@@ -127,8 +132,9 @@ export default function YandexRequestInfo({
   requestId,
   initialInfo,
   cancellationStatus,
-  autoRefreshOnMount = false,
+  autoRefreshOnMount = true,
   showRequestId = true,
+  onCancellationStatusChange,
   className,
 }: YandexRequestInfoProps) {
   const [info, setInfo] = useState<unknown>(initialInfo ?? null);
@@ -136,9 +142,7 @@ export default function YandexRequestInfo({
   const [error, setError] = useState<string | null>(null);
   const yandexStatus = getDeliveryStatus(info);
   const yandexStatusCode = yandexStatus?.code.toUpperCase() ?? '';
-  const isCancelled =
-    cancellationStatus === 'SUCCESS' ||
-    yandexStatusCode.includes('CANCEL');
+  const isCancelled = cancellationStatus === 'SUCCESS' || isYandexDeliveryCancelled(info);
   let displayedStatus = yandexStatus?.code;
   if (yandexStatusCode === 'CANCELLED') {
     displayedStatus = 'Отменено';
@@ -187,6 +191,10 @@ export default function YandexRequestInfo({
       active = false;
     };
   }, [autoRefreshOnMount, orderId]);
+
+  useEffect(() => {
+    onCancellationStatusChange?.(orderId, isCancelled);
+  }, [isCancelled, onCancellationStatusChange, orderId]);
 
   return (
     <div className={className ?? 'mt-4'}>

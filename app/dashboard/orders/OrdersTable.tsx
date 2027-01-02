@@ -1,9 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import OrderActions from '@/app/dashboard/orders/OrderActions'; // Импортируем наши кнопки из отдельного файла
 import type { AdminOrderListItem } from '@/app/lib/dbActions/ordersDBActions/ordersTypes';
-import YandexRequestInfo from '@/app/ui/orders/YandexRequestInfo';
+import YandexRequestInfo, { isYandexDeliveryCancelled } from '@/app/ui/orders/YandexRequestInfo';
 
 interface OrdersTableProps {
   orders: AdminOrderListItem[];
@@ -35,6 +35,13 @@ const getStatusBadge = (status: string) => {
 };
 
 export default function OrdersTable({ orders }: OrdersTableProps) {
+  const [deliveryCancelledByOrder, setDeliveryCancelledByOrder] = useState<Record<string, boolean>>({});
+  const updateDeliveryCancelled = useCallback((orderId: string, cancelled: boolean) => {
+    setDeliveryCancelledByOrder((current) =>
+      current[orderId] === cancelled ? current : { ...current, [orderId]: cancelled }
+    );
+  }, []);
+
   if (orders.length === 0) {
     return <p className="p-8 text-center text-sm text-gray-500 bg-gray-50 rounded-lg border">Заказы не найдены</p>;
   }
@@ -44,7 +51,13 @@ export default function OrdersTable({ orders }: OrdersTableProps) {
       
       {/* Мобильный вид (карточки) */}
       <div className="md:hidden space-y-2">
-        {orders.map((order) => (
+        {orders.map((order) => {
+          const deliveryCancelled =
+            deliveryCancelledByOrder[order.order_id] ??
+            (order.yandex_cancellation_status === 'SUCCESS' ||
+              isYandexDeliveryCancelled(order.yandex_request_info));
+
+          return (
           <div key={order.order_id} className="rounded-xl bg-white p-4 border border-gray-100 shadow-sm">
             <div className="grid gap-1">
               <p className="font-bold text-gray-900">Заказ #{order.order_number}</p>
@@ -58,6 +71,7 @@ export default function OrdersTable({ orders }: OrdersTableProps) {
                   requestId={order.yandex_request_id}
                   initialInfo={order.yandex_request_info}
                   cancellationStatus={order.yandex_cancellation_status}
+                  onCancellationStatusChange={updateDeliveryCancelled}
                   className="mt-2"
                 />
               ) : (
@@ -70,10 +84,12 @@ export default function OrdersTable({ orders }: OrdersTableProps) {
                 orderNumber={order.order_number}
                 yandexRequestId={order.yandex_request_id}
                 yandexCancellationStatus={order.yandex_cancellation_status}
+                deliveryCancelled={deliveryCancelled}
               />
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Десктопный вид (таблица) */}
@@ -91,7 +107,13 @@ export default function OrdersTable({ orders }: OrdersTableProps) {
           </tr>
         </thead>
         <tbody className="divide-y divide-gray-100 text-sm">
-          {orders.map((order) => (
+          {orders.map((order) => {
+            const deliveryCancelled =
+              deliveryCancelledByOrder[order.order_id] ??
+              (order.yandex_cancellation_status === 'SUCCESS' ||
+                isYandexDeliveryCancelled(order.yandex_request_info));
+
+            return (
             <tr key={order.order_id} className="hover:bg-gray-50/40 transition-colors">
               <td className="whitespace-nowrap py-4 px-6 font-bold text-gray-900">#{order.order_number}</td>
               <td className="px-4 py-4 text-gray-800 font-medium">{order.customer_name}</td>
@@ -105,6 +127,7 @@ export default function OrdersTable({ orders }: OrdersTableProps) {
                     requestId={order.yandex_request_id}
                     initialInfo={order.yandex_request_info}
                     cancellationStatus={order.yandex_cancellation_status}
+                    onCancellationStatusChange={updateDeliveryCancelled}
                     className="min-w-44"
                   />
                 ) : (
@@ -123,10 +146,12 @@ export default function OrdersTable({ orders }: OrdersTableProps) {
                   orderNumber={order.order_number}
                   yandexRequestId={order.yandex_request_id}
                   yandexCancellationStatus={order.yandex_cancellation_status}
+                  deliveryCancelled={deliveryCancelled}
                 />
               </td>
             </tr>
-          ))}
+            );
+          })}
         </tbody>
       </table>
     </div>

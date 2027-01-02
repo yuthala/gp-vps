@@ -14,6 +14,7 @@ interface OrderActionsProps {
   orderNumber: string;
   yandexRequestId: string | null;
   yandexCancellationStatus: string | null;
+  deliveryCancelled: boolean;
 }
 
 interface OrderItem {
@@ -50,6 +51,7 @@ export default function OrderActions({
   orderNumber,
   yandexRequestId,
   yandexCancellationStatus,
+  deliveryCancelled,
 }: OrderActionsProps) {
   const router = useRouter();
   const [isCancelling, setIsCancelling] = useState(false);
@@ -65,6 +67,7 @@ export default function OrderActions({
 
   const cancellationComplete = yandexCancellationStatus === 'SUCCESS';
   const cancellationPending = yandexCancellationStatus === 'CREATED';
+  const isDeliveryCancelled = deliveryCancelled || cancellationComplete;
 
   useEffect(() => {
     const dialog = itemsDialogRef.current;
@@ -142,7 +145,7 @@ export default function OrderActions({
   };
 
   const cancelYandexDelivery = async () => {
-    if (!yandexRequestId || isCancelling || cancellationComplete || cancellationPending) return;
+    if (!yandexRequestId || isCancelling || isDeliveryCancelled || cancellationPending) return;
     if (!window.confirm(`Отправить в Яндекс запрос на отмену доставки для заказа #${orderNumber}?`)) return;
 
     setIsCancelling(true);
@@ -192,12 +195,12 @@ export default function OrderActions({
       <button
         type="button"
         onClick={cancelYandexDelivery}
-        disabled={!yandexRequestId || isCancelling || cancellationComplete || cancellationPending}
+        disabled={!yandexRequestId || isCancelling || isDeliveryCancelled || cancellationPending}
         className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs font-medium text-rose-700 transition-all hover:border-rose-200 hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-50"
         title={
           !yandexRequestId
             ? 'У заказа нет подтвержденной заявки Яндекс.Доставки'
-            : cancellationComplete
+            : isDeliveryCancelled
               ? 'Доставка отменена'
               : cancellationPending
                 ? 'Запрос на отмену уже обрабатывается'
@@ -207,7 +210,7 @@ export default function OrderActions({
         <XMarkIcon className="h-4 w-4" />
         {isCancelling
           ? 'Отмена...'
-          : cancellationComplete
+          : isDeliveryCancelled
             ? 'Отменено'
             : cancellationPending
               ? 'Отправлено'
