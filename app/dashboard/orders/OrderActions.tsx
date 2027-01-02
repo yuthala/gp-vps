@@ -1,9 +1,8 @@
 'use client';
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
-import { PencilIcon, TrashIcon, EyeIcon } from '@heroicons/react/24/outline';
-import { deleteOrder } from '@/app/lib/dbActions/ordersDBActions/ordersDBActions';
+import Link from 'next/link';
+import { PencilIcon, EyeIcon } from '@heroicons/react/24/outline';
 
 interface OrderActionsProps {
   orderId: string;
@@ -11,8 +10,6 @@ interface OrderActionsProps {
 }
 
 export default function OrderActions({ orderId, orderNumber }: OrderActionsProps) {
-  const router = useRouter();
-
   return (
     <div className="flex justify-end gap-1.5">
       {/* Кнопка просмотра деталей и состава заказа */}
@@ -33,27 +30,6 @@ export default function OrderActions({ orderId, orderNumber }: OrderActionsProps
       >
         <PencilIcon className="w-4 h-4" />
       </Link>
-      
-      {/* Полностью валидный void action для HTML формы (защита от ошибок TS) */}
-      <form action={async () => {
-        const isConfirmed = window.confirm(`Вы уверены, что хотите безвозвратно удалить заказ #${orderNumber}?`);
-        if (!isConfirmed) return;
-
-        const result = await deleteOrder(orderId);
-        if (result.success) {
-          router.refresh(); // Мгновенно и плавно обновляем список заказов на сервере
-        } else {
-          alert(result.error || 'Ошибка удаления');
-        }
-      }}>
-        <button 
-          type="submit" 
-          className="p-2 text-gray-400 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 rounded-lg border border-gray-200 transition-all bg-white" 
-          title="Удалить заказ"
-        >
-          <TrashIcon className="w-4 h-4" />
-        </button>
-      </form>
     </div>
   );
 }
