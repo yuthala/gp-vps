@@ -206,6 +206,12 @@ export async function sendOrderDeliveryDetailsEmail({
     )
     .join('');
 
+  const appBaseUrl =
+    process.env.NEXT_PUBLIC_APP_URL ||
+    process.env.NEXTAUTH_URL ||
+    'http://localhost:3000';
+  const logoUrl = new URL('/header/logo.png', appBaseUrl).toString();
+
   const htmlBody = `<!DOCTYPE html>
 <html lang="ru">
   <head>
@@ -219,12 +225,27 @@ export async function sendOrderDeliveryDetailsEmail({
         <td align="center">
           <table width="600" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFFFFF;border-radius:24px;overflow:hidden;box-shadow:0 24px 80px rgba(6,73,41,0.08);">
             <tr>
-              <td style="padding:32px;text-align:center;background:#40AD52;color:#FFFFFF;">
-                <h1 style="margin:0;font-size:28px;line-height:1.2;">Детали вашего заказа</h1>
+              <td style="padding:16px;text-align:center;background:#AFDD97;color:#40AD52;">
+                <table width="300" cellpadding="0" cellspacing="0" role="presentation" style="width:300px;margin:0 auto;border-collapse:collapse;">
+                  <tr>
+                    <td width="84" align="right" valign="middle" style="width:84px;padding:0 12px 0 0;">
+                      <img src="${logoUrl}" width="68" height="68" alt="Green Pato" style="display:block;width:68px;height:68px;border:0;" />
+                    </td>
+                    <td align="left" valign="middle" style="padding:0;">
+                      <span style="font-size:24px;line-height:1.2;font-weight:700;color:#40AD52;">green pato</span>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:0 16px 16px;text-align:center;background:#AFDD97;color:#40AD52;">
+                <span style="font-size:18px;line-height:1.5;">Интернет-магазин</span>
               </td>
             </tr>
             <tr>
               <td style="padding:32px;color:#334155;">
+								<h1 style="margin:0;font-size:28px;line-height:1.2;">Детали вашего заказа</h1>
                 <p style="font-size:16px;line-height:1.75;margin:0 0 16px;">Здравствуйте, ${name}.</p>
                 <p style="font-size:16px;line-height:1.75;margin:0 0 16px;">Ниже приведены детали вашего заказа и доставки:</p>
                 <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;margin-bottom:24px;">
